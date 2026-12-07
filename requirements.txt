@@ -1,0 +1,19 @@
+# Minimal non-GPU Python dependencies for language-embedding-benchmark (Python >=3.10).
+#
+# Pure standard-library subset (no pip packages required):
+#   - dataset/import_rubq.py, dataset/import_belebele.py, dataset/import_belebele_extra.py,
+#     dataset/import_miracl.py (Python >=3.10), dataset/prepare.py, dataset/generate.py,
+#     dataset/build_tech.py
+#   - eval/score_qrels.py, eval/bm25_qrels.py
+#   - annotation/*.py (uses stdlib urllib/json/gzip)
+#   - 8 of 11 offline test suites (dataset/test_*.py, eval/test_score_qrels.py,
+#     eval/test_bm25_qrels.py, eval/test_run_rubq_gpu.py)
+
+# Bootstrap CIs, A6/naturalness analysis, legacy eval.py, and 3 eval unit tests:
+numpy
+
+# Technical corpus HTML->Markdown extraction (corpus/build_docs.py):
+beautifulsoup4
+markdownify
+# Optional HTML parser used by archwiki() in corpus/build_docs.py:
+# lxml

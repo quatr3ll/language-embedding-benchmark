@@ -1,0 +1,33 @@
+Data & Benchmark Artifacts Licensing
+====================================
+
+This repository's source code is licensed under the MIT License (see `LICENSE`).
+Data artifacts follow a split licensing model:
+
+1. Original benchmark queries, translations, relevance judgments, and reports
+   (CC BY 4.0)
+
+   Original Russian technical questions, English and Slovak translations,
+   naturalness rewrites (`nat-20261206`), relevance judgments (`qrels`), and
+   evaluation tables/reports created for this project are licensed under the
+   Creative Commons Attribution 4.0 International License (CC BY 4.0).
+
+   To view a copy of this license, visit:
+   https://creativecommons.org/licenses/by/4.0/legalcode
+
+2. Third-party documentation corpora (per-source aggregation)
+
+   The technical documentation corpus is NOT included in this git repository.
+   When distributed separately (e.g., as a dataset package on Hugging Face),
+   each upstream documentation source retains its own original license
+   (including MIT, Apache-2.0, BSD-3-Clause, PSF-2.0, CC-BY-4.0, CC-BY-SA-3.0,
+   CC-BY-SA-4.0, GFDL-1.3-or-later, LGPL-2.1-or-later, GPL-2.0,
+   GPL-3.0-or-later, and AGPL-3.0-only). Sources are distributed as a
+   per-source aggregation with SPDX identifiers, upstream URLs, pinned commit
+   hashes, modification notices, NOTICE files, and full license texts.
+
+3. Public third-party retrieval benchmarks
+
+   RuBQRetrieval and Belebele are imported from upstream via scripts in
+   `dataset/` and remain governed by their respective upstream licenses
+   (CC BY-SA 4.0).

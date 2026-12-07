@@ -1,0 +1,372 @@
+{
+  "schema_version": 1,
+  "source": "belebele",
+  "split": "test",
+  "query_count": 900,
+  "resamples": 10000,
+  "permutations": 10000,
+  "seed": 42,
+  "alpha": 0.05,
+  "interval": "percentile bootstrap over queries",
+  "pair_test": "two-sided paired sign-flip randomization; Holm across pairs per metric",
+  "resampling_unit": "query (assumed independent)",
+  "code_sha256": "f43e224256b2dce505dde1f9e962d51f79e35fc8e542f506a16492ef52ef7504",
+  "numpy": "2.5.4",
+  "inputs": {
+    "en": {
+      "path": "$DATA_ROOT/belebele-dense-512-20261112/eng_Latn-eng_Latn/bge/scores/results.json",
+      "sha256": "884de0f621fe3c20a271807aa9b7be2ab49d78e9ebb0671138d0ee37b5b1bcb0",
+      "run_tag": "dense_bge",
+      "run_sha256": "67e316098ca9470a96fed22aef87dc75c870cd3ae45d815510a6d9d2e69cc15b",
+      "source": "belebele",
+      "split": "test"
+    },
+    "ru": {
+      "path": "$DATA_ROOT/belebele-dense-512-20261112/eng_Latn-rus_Cyrl/bge/scores/results.json",
+      "sha256": "b5fba192e808a4b77e9c967e0e00d56d56efcddfc01134a24652a1f25d6e4a40",
+      "run_tag": "dense_bge",
+      "run_sha256": "b7dfc2330a734701bfee882cbabfd03ffeec799628d21f153502ce81b7a6856c",
+      "source": "belebele",
+      "split": "test"
+    },
+    "sk": {
+      "path": "$DATA_ROOT/belebele-dense-512-20261112/eng_Latn-slk_Latn/bge/scores/results.json",
+      "sha256": "db1637258728fe454e9b2a6090be6a450a57581f06081af35e763b4f6469e970",
+      "run_tag": "dense_bge",
+      "run_sha256": "eded1984814ba107ac2644b4d15e7c995df85ca312b90f5421563fc7c72feb54",
+      "source": "belebele",
+      "split": "test"
+    }
+  },
+  "labels": {
+    "en": "English",
+    "ru": "Russian",
+    "sk": "Slovak"
+  },
+  "per_metric": {
+    "nDCG@10": {
+      "models": [
+        {
+          "model": "en",
+          "mean": 0.9554678519151526,
+          "ci_low": 0.9448621999678151,
+          "ci_high": 0.965394742607846,
+          "bootstrap_share_rank1": 1.0,
+          "rank_interval": [
+            1,
+            1
+          ]
+        },
+        {
+          "model": "ru",
+          "mean": 0.9292440268945006,
+          "ci_low": 0.9160470471305038,
+          "ci_high": 0.9417411052088133,
+          "bootstrap_share_rank1": 0.0,
+          "rank_interval": [
+            2,
+            3
+          ]
+        },
+        {
+          "model": "sk",
+          "mean": 0.9275798632090247,
+          "ci_low": 0.9138035340109784,
+          "ci_high": 0.9405252201990804,
+          "bootstrap_share_rank1": 0.0,
+          "rank_interval": [
+            2,
+            3
+          ]
+        }
+      ],
+      "pairs": [
+        {
+          "a": "en",
+          "b": "ru",
+          "mean_diff": 0.026223825020651854,
+          "ci_low": 0.017471668883134468,
+          "ci_high": 0.035460732999610035,
+          "a_better": 72,
+          "ties": 805,
+          "b_better": 23,
+          "p_sign_flip": 9.999000099990002e-05,
+          "p_holm": 0.00029997000299970003,
+          "ci_excludes_zero": true,
+          "significant_holm": true
+        },
+        {
+          "a": "en",
+          "b": "sk",
+          "mean_diff": 0.02788798870612772,
+          "ci_low": 0.0193680668069016,
+          "ci_high": 0.03691448217217572,
+          "a_better": 78,
+          "ties": 804,
+          "b_better": 18,
+          "p_sign_flip": 9.999000099990002e-05,
+          "p_holm": 0.00029997000299970003,
+          "ci_excludes_zero": true,
+          "significant_holm": true
+        },
+        {
+          "a": "ru",
+          "b": "sk",
+          "mean_diff": 0.0016641636854758622,
+          "ci_low": -0.008034652443690029,
+          "ci_high": 0.011631394448218448,
+          "a_better": 61,
+          "ties": 779,
+          "b_better": 60,
+          "p_sign_flip": 0.7431256874312568,
+          "p_holm": 0.7431256874312568,
+          "ci_excludes_zero": false,
+          "significant_holm": false
+        }
+      ]
+    },
+    "MRR@10": {
+      "models": [
+        {
+          "model": "en",
+          "mean": 0.9442623456790125,
+          "ci_low": 0.9315462962962967,
+          "ci_high": 0.9563094907407407,
+          "bootstrap_share_rank1": 1.0,
+          "rank_interval": [
+            1,
+            1
+          ]
+        },
+        {
+          "model": "ru",
+          "mean": 0.9120365961199294,
+          "ci_low": 0.8962733245149914,
+          "ci_high": 0.9268779100529103,
+          "bootstrap_share_rank1": 0.0,
+          "rank_interval": [
+            2,
+            3
+          ]
+        },
+        {
+          "model": "sk",
+          "mean": 0.9103514109347444,
+          "ci_low": 0.894462830687831,
+          "ci_high": 0.9257776785714286,
+          "bootstrap_share_rank1": 0.0,
+          "rank_interval": [
+            2,
+            3
+          ]
+        }
+      ],
+      "pairs": [
+        {
+          "a": "en",
+          "b": "ru",
+          "mean_diff": 0.032225749559082896,
+          "ci_low": 0.021505125661375416,
+          "ci_high": 0.043620072751322826,
+          "a_better": 72,
+          "ties": 805,
+          "b_better": 23,
+          "p_sign_flip": 9.999000099990002e-05,
+          "p_holm": 0.00029997000299970003,
+          "ci_excludes_zero": true,
+          "significant_holm": true
+        },
+        {
+          "a": "en",
+          "b": "sk",
+          "mean_diff": 0.03391093474426808,
+          "ci_low": 0.023512235449735387,
+          "ci_high": 0.04478606701940037,
+          "a_better": 78,
+          "ties": 804,
+          "b_better": 18,
+          "p_sign_flip": 9.999000099990002e-05,
+          "p_holm": 0.00029997000299970003,
+          "ci_excludes_zero": true,
+          "significant_holm": true
+        },
+        {
+          "a": "ru",
+          "b": "sk",
+          "mean_diff": 0.0016851851851851852,
+          "ci_low": -0.010361309523809663,
+          "ci_high": 0.013677524250440751,
+          "a_better": 61,
+          "ties": 779,
+          "b_better": 60,
+          "p_sign_flip": 0.7762223777622238,
+          "p_holm": 0.7762223777622238,
+          "ci_excludes_zero": false,
+          "significant_holm": false
+        }
+      ]
+    },
+    "Recall@10": {
+      "models": [
+        {
+          "model": "en",
+          "mean": 0.9888888888888889,
+          "ci_low": 0.9811111111111112,
+          "ci_high": 0.9955555555555555,
+          "bootstrap_share_rank1": 0.9966,
+          "rank_interval": [
+            1,
+            1
+          ]
+        },
+        {
+          "model": "ru",
+          "mean": 0.9811111111111112,
+          "ci_low": 0.9711111111111111,
+          "ci_high": 0.99,
+          "bootstrap_share_rank1": 0.0026,
+          "rank_interval": [
+            2,
+            3
+          ]
+        },
+        {
+          "model": "sk",
+          "mean": 0.98,
+          "ci_low": 0.97,
+          "ci_high": 0.9888888888888889,
+          "bootstrap_share_rank1": 0.0008,
+          "rank_interval": [
+            2,
+            3
+          ]
+        }
+      ],
+      "pairs": [
+        {
+          "a": "en",
+          "b": "ru",
+          "mean_diff": 0.0077777777777777776,
+          "ci_low": 0.0022222222222221255,
+          "ci_high": 0.014444444444444482,
+          "a_better": 8,
+          "ties": 891,
+          "b_better": 1,
+          "p_sign_flip": 0.0375962403759624,
+          "p_holm": 0.0751924807519248,
+          "ci_excludes_zero": true,
+          "significant_holm": false
+        },
+        {
+          "a": "en",
+          "b": "sk",
+          "mean_diff": 0.008888888888888889,
+          "ci_low": 0.0022222222222222365,
+          "ci_high": 0.015555555555555656,
+          "a_better": 9,
+          "ties": 890,
+          "b_better": 1,
+          "p_sign_flip": 0.021497850214978503,
+          "p_holm": 0.0644935506449355,
+          "ci_excludes_zero": true,
+          "significant_holm": false
+        },
+        {
+          "a": "ru",
+          "b": "sk",
+          "mean_diff": 0.0011111111111111111,
+          "ci_low": -0.00666666666666671,
+          "ci_high": 0.010000000000000009,
+          "a_better": 8,
+          "ties": 885,
+          "b_better": 7,
+          "p_sign_flip": 1.0,
+          "p_holm": 1.0,
+          "ci_excludes_zero": false,
+          "significant_holm": false
+        }
+      ]
+    },
+    "Recall@100": {
+      "models": [
+        {
+          "model": "en",
+          "mean": 0.9977777777777778,
+          "ci_low": 0.9944444444444445,
+          "ci_high": 1.0,
+          "bootstrap_share_rank1": 1.0,
+          "rank_interval": [
+            1,
+            1
+          ]
+        },
+        {
+          "model": "ru",
+          "mean": 0.9977777777777778,
+          "ci_low": 0.9944444444444445,
+          "ci_high": 1.0,
+          "bootstrap_share_rank1": 0.0,
+          "rank_interval": [
+            2,
+            2
+          ]
+        },
+        {
+          "model": "sk",
+          "mean": 0.9977777777777778,
+          "ci_low": 0.9944444444444445,
+          "ci_high": 1.0,
+          "bootstrap_share_rank1": 0.0,
+          "rank_interval": [
+            3,
+            3
+          ]
+        }
+      ],
+      "pairs": [
+        {
+          "a": "en",
+          "b": "ru",
+          "mean_diff": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "a_better": 0,
+          "ties": 900,
+          "b_better": 0,
+          "p_sign_flip": 1.0,
+          "p_holm": 1.0,
+          "ci_excludes_zero": false,
+          "significant_holm": false
+        },
+        {
+          "a": "en",
+          "b": "sk",
+          "mean_diff": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "a_better": 0,
+          "ties": 900,
+          "b_better": 0,
+          "p_sign_flip": 1.0,
+          "p_holm": 1.0,
+          "ci_excludes_zero": false,
+          "significant_holm": false
+        },
+        {
+          "a": "ru",
+          "b": "sk",
+          "mean_diff": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "a_better": 0,
+          "ties": 900,
+          "b_better": 0,
+          "p_sign_flip": 1.0,
+          "p_holm": 1.0,
+          "ci_excludes_zero": false,
+          "significant_holm": false
+        }
+      ]
+    }
+  }
+}

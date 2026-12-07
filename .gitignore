@@ -1,0 +1,26 @@
+venv/
+__pycache__/
+*.npy
+*.sqlite
+*.gguf
+*.onnx
+*.onnx_data
+# данные корпуса и токенизатор не хранятся в репозитории (объём и лицензии)
+data/
+corpus/gemma3-tokenizer.json
+# local dataset samples, generation/annotation inputs and future labels
+/dataset/work/
+/dataset/**/*.jsonl
+/dataset/**/manifest.json
+# annotation inputs, judgments, pools and logs stay local; code and design notes are tracked
+/annotation/*.json
+/annotation/*.jsonl
+/annotation/*.log
+/annotation/*/*
+!/annotation/naturalness/*.py
+!/annotation/naturalness/review-20261206.md
+# machine-specific paths
+/local.env
+# Syncthing
+.stfolder/
+.stignore

@@ -1,0 +1,810 @@
+{
+  "schema_version": 1,
+  "status": "complete",
+  "source": "rubq-retrieval",
+  "split": "test",
+  "corpus_count": 56826,
+  "query_count_per_model": 1692,
+  "positive_qrels": 2845,
+  "suite_elapsed_seconds": 4053.082,
+  "suite_exit_code": 0,
+  "verification": {
+    "vector_hashes_shapes_finite_unit_norms": true,
+    "ids_counts_unique": true,
+    "dataset_and_code_hashes": true,
+    "run_hashes": true,
+    "fresh_rescore_all_metrics_exact_match": true,
+    "new_gpu_reencoding_performed": false
+  },
+  "models": [
+    {
+      "schema_version": 1,
+      "status": "complete",
+      "model_key": "granite",
+      "model_repo": "ibm-granite/granite-embedding-311m-multilingual-r2",
+      "model_revision": "44399559930365213510b1ee2eb15ded83374f0e",
+      "model_files": {
+        "1_Pooling/config.json": {
+          "bytes": 313,
+          "sha256": "781299da695e58439d70d491840da22ea0935d1d57d9646eb9725f1f19754e89"
+        },
+        "config.json": {
+          "bytes": 1191,
+          "sha256": "e1e3fc842a8e0537e25d6e4c93879698b92ae96722e8c162bef334b57978a3b0"
+        },
+        "config_sentence_transformers.json": {
+          "bytes": 283,
+          "sha256": "f09adf93fcf868bb2fc3976a435d810b2ecdffa953d1da091d2a91168abab44b"
+        },
+        "model.safetensors": {
+          "bytes": 623341952,
+          "sha256": "dcb6431bfa6e817fe100a2b0521360cec3383963b03fa966b685de18ca310d31"
+        },
+        "modules.json": {
+          "bytes": 349,
+          "sha256": "84e40c8e006c9b1d6c122e02cba9b02458120b5fb0c87b746c41e0207cf642cf"
+        },
+        "sentence_bert_config.json": {
+          "bytes": 60,
+          "sha256": "967ef958285e4a7a37d8ff1832473d967edd913b4e48572f31c3d3ea361d5327"
+        },
+        "special_tokens_map.json": {
+          "bytes": 694,
+          "sha256": "cb9e60dcf4d8d314315cb3e761fe4c2e664fda8dbf66d7815372b2639e381182"
+        },
+        "tokenizer.json": {
+          "bytes": 33384821,
+          "sha256": "0087c868b33bad550a78a08d19798cfd7f713cde4f020803b8f51f405503e15f"
+        },
+        "tokenizer_config.json": {
+          "bytes": 1155500,
+          "sha256": "7947bdf0378520e69ca412b8c4dacd1cffa8aef099f851fdd5c65aa27c6b36a0"
+        }
+      },
+      "download_manifest_sha256": null,
+      "source": "rubq-retrieval",
+      "split": "test",
+      "corpus_count": 56826,
+      "query_count": 1692,
+      "dataset_hashes": {
+        "manifest.json": "6136758159077c45cab2c563fa849a178046b7507ae9149f34427542cd897dba",
+        "corpus.jsonl.gz": "2f9190cf536f4b75443ccff0ada714f950de735bdcf1c07acc7688d4fad2eae9",
+        "queries.jsonl": "d9f9c0c67ed68c41ad0fee9825f46e3890e0c62c922a9768c446379477a455ca",
+        "qrels.jsonl": "d8dc56ef55ebb7d14010f17b0f04708e7337f99730d7f2be6ea832cd6ff53b2d"
+      },
+      "embedding_dim": 768,
+      "compute_dtype": "fp16",
+      "stored_vector_dtype": "float32",
+      "query_prefix": "",
+      "document_prefix": "",
+      "max_length": 512,
+      "title_handling": "prepend nonempty title + newline; EmbeddingGemma prefix title:none; RuBQ titles empty",
+      "batch_size": 64,
+      "seed": 42,
+      "load_seconds": 1.5839581009931862,
+      "documents": {
+        "seconds": 407.2881387410016,
+        "rows": 56826,
+        "truncated_rows": 684,
+        "post_prefix_input_tokens_capped": 7330825,
+        "vector_sha256": "497405cd8fc2898d276f348b6d82cfdf938a4803e658a3d9bcf6eca9a92d585d"
+      },
+      "queries": {
+        "seconds": 1.0800500899931649,
+        "rows": 1692,
+        "truncated_rows": 0,
+        "post_prefix_input_tokens_capped": 23347,
+        "vector_sha256": "e73bfddb76c1b464f9015f6903c393fe3b0384c47609dacea654c86594c87423"
+      },
+      "retrieval": {
+        "method": "exact exhaustive normalized dot product",
+        "score_dtype": "float32",
+        "tf32": false,
+        "top_k": 100,
+        "exclude_identical_original_ids": true,
+        "tie_break": "corpus row order",
+        "seconds": 19.80385709100665
+      },
+      "vram_allocated_peak_mib": {
+        "encode": 1356.82177734375,
+        "search": 181.63818359375
+      },
+      "wall_seconds": 432.2816404670011,
+      "metrics": {
+        "nDCG@10": 0.6704323149461644,
+        "MRR@10": 0.6856094506360464,
+        "Recall@10": 0.8010300574130361,
+        "Hit@10": 0.8888888888888888,
+        "Precision@10": 0.1296690307328605,
+        "JudgedFractionOfReturned@10": 0.1296690307328605,
+        "nDCG@100": 0.7038021119012735,
+        "MRR@100": 0.6892216486914973,
+        "Recall@100": 0.9330321963300686,
+        "Hit@100": 0.9692671394799054,
+        "Precision@100": 0.015425531914893618,
+        "JudgedFractionOfReturned@100": 0.015425531914893618
+      },
+      "missing_run_queries": 0,
+      "run_sha256": "0cffa664cf9d6d372a1f97f8569e902d1665a5e2aa4fa57b7d7170eb6e36b869",
+      "runtime": {
+        "torch": "2.15.0+cu132",
+        "transformers": "5.22.2",
+        "sentence_transformers": "6.2.0",
+        "numpy": "2.5.4",
+        "cuda": "13.2",
+        "gpu": "NVIDIA GeForce RTX 3060"
+      },
+      "code_sha256": "dc3ef8e9726396ebfacbb1b073ab0f6e2eff36c2a553070b5ca5039a55b0370a",
+      "scorer_sha256": "65394d70a6e9409df5ba05d42de560a562696eb9613235a4790ad85a483a21cf",
+      "caveats": [
+        "Common 512-token track, not each model maximum context.",
+        "Single run; timing not a controlled hardware benchmark.",
+        "Model-training overlap with evaluation data must be audited; no guaranteed unseen-data claim.",
+        "No official MTEB parity or significance claim."
+      ]
+    },
+    {
+      "schema_version": 1,
+      "status": "complete",
+      "model_key": "harrier",
+      "model_repo": "microsoft/harrier-oss-v1-270m",
+      "model_revision": "31de22b673913c7d658c0f03f792d77c2dcf8ebd",
+      "model_files": {
+        "1_Pooling/config.json": {
+          "bytes": 296,
+          "sha256": "8a7a9b2999b00da31538ae2c357182df15e23f8d77412bb97e727edf0ce495cc"
+        },
+        "config.json": {
+          "bytes": 1326,
+          "sha256": "f77ed9972d4c5d69e58c4e1ee831d8e38bdbacfa358dfe0ce9a9d1885528976c"
+        },
+        "config_sentence_transformers.json": {
+          "bytes": 351,
+          "sha256": "ad2096929147368b5d0ba5322ea394d50911be4d348091c9f3b0ad06c3763d91"
+        },
+        "model.safetensors": {
+          "bytes": 536221640,
+          "sha256": "90933b6826b61afd9331e0ebe3c0598b421a32eda5fb301a114fe36f306cb51a"
+        },
+        "modules.json": {
+          "bytes": 349,
+          "sha256": "84e40c8e006c9b1d6c122e02cba9b02458120b5fb0c87b746c41e0207cf642cf"
+        },
+        "special_tokens_map.json": {
+          "bytes": 662,
+          "sha256": "2f7b0adf4fb469770bb1490e3e35df87b1dc578246c5e7e6fc76ecf33213a397"
+        },
+        "tokenizer.json": {
+          "bytes": 33385008,
+          "sha256": "6852f8d561078cc0cebe70ca03c5bfdd0d60a45f9d2e0e1e4cc05b68e9ec329e"
+        },
+        "tokenizer_config.json": {
+          "bytes": 1155377,
+          "sha256": "0227c7691ee78ae2e96b0cb7088a29caa74edb7be592d36d9479086b0bac403d"
+        }
+      },
+      "download_manifest_sha256": null,
+      "source": "rubq-retrieval",
+      "split": "test",
+      "corpus_count": 56826,
+      "query_count": 1692,
+      "dataset_hashes": {
+        "manifest.json": "6136758159077c45cab2c563fa849a178046b7507ae9149f34427542cd897dba",
+        "corpus.jsonl.gz": "2f9190cf536f4b75443ccff0ada714f950de735bdcf1c07acc7688d4fad2eae9",
+        "queries.jsonl": "d9f9c0c67ed68c41ad0fee9825f46e3890e0c62c922a9768c446379477a455ca",
+        "qrels.jsonl": "d8dc56ef55ebb7d14010f17b0f04708e7337f99730d7f2be6ea832cd6ff53b2d"
+      },
+      "embedding_dim": 640,
+      "compute_dtype": "bf16",
+      "stored_vector_dtype": "float32",
+      "query_prefix": "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery: ",
+      "document_prefix": "",
+      "max_length": 512,
+      "title_handling": "prepend nonempty title + newline; EmbeddingGemma prefix title:none; RuBQ titles empty",
+      "batch_size": 64,
+      "seed": 42,
+      "load_seconds": 1.534644681996724,
+      "documents": {
+        "seconds": 520.4806055699955,
+        "rows": 56826,
+        "truncated_rows": 692,
+        "post_prefix_input_tokens_capped": 7386959,
+        "vector_sha256": "904dbd604865a5019b4beb5d3cb26fce2036f314863f2518de1c09fc8a420ae2"
+      },
+      "queries": {
+        "seconds": 1.8466076730037457,
+        "rows": 1692,
+        "truncated_rows": 0,
+        "post_prefix_input_tokens_capped": 55374,
+        "vector_sha256": "4d4ccbee02215df203905f90b5e16c5ddd0169bfd958ab3df22b21f35b85ae04"
+      },
+      "retrieval": {
+        "method": "exact exhaustive normalized dot product",
+        "score_dtype": "float32",
+        "tf32": false,
+        "top_k": 100,
+        "exclude_identical_original_ids": true,
+        "tie_break": "corpus row order",
+        "seconds": 19.526619224998285
+      },
+      "vram_allocated_peak_mib": {
+        "encode": 1088.3798828125,
+        "search": 153.87548828125
+      },
+      "wall_seconds": 545.3741269169986,
+      "metrics": {
+        "nDCG@10": 0.6911472663010363,
+        "MRR@10": 0.6972658448722279,
+        "Recall@10": 0.8365979961724643,
+        "Hit@10": 0.9095744680851063,
+        "Precision@10": 0.13705673758865247,
+        "JudgedFractionOfReturned@10": 0.13705673758865247,
+        "nDCG@100": 0.7210440108111414,
+        "MRR@100": 0.7004657150243959,
+        "Recall@100": 0.9510047281323877,
+        "Hit@100": 0.975177304964539,
+        "Precision@100": 0.01592789598108747,
+        "JudgedFractionOfReturned@100": 0.01592789598108747
+      },
+      "missing_run_queries": 0,
+      "run_sha256": "b1849e1d947a9932cfe62cc0e0ef3a585e458f108a124398abd763270d1cf09c",
+      "runtime": {
+        "torch": "2.15.0+cu132",
+        "transformers": "5.22.2",
+        "sentence_transformers": "6.2.0",
+        "numpy": "2.5.4",
+        "cuda": "13.2",
+        "gpu": "NVIDIA GeForce RTX 3060"
+      },
+      "code_sha256": "dc3ef8e9726396ebfacbb1b073ab0f6e2eff36c2a553070b5ca5039a55b0370a",
+      "scorer_sha256": "65394d70a6e9409df5ba05d42de560a562696eb9613235a4790ad85a483a21cf",
+      "caveats": [
+        "Common 512-token track, not each model maximum context.",
+        "Single run; timing not a controlled hardware benchmark.",
+        "Model-training overlap with evaluation data must be audited; no guaranteed unseen-data claim.",
+        "No official MTEB parity or significance claim."
+      ]
+    },
+    {
+      "schema_version": 1,
+      "status": "complete",
+      "model_key": "gemma",
+      "model_repo": "unsloth/embeddinggemma-300m",
+      "model_revision": "bfa3c846ac738e62aa61806ef9112d34acb1dc5a",
+      "model_files": {
+        "1_Pooling/config.json": {
+          "bytes": 312,
+          "sha256": "35bbd47d7fdf1e378db6130bcc668b09d1aa67a7bbf7c8f89a9c71f4cc8ebcc6"
+        },
+        "2_Dense/config.json": {
+          "bytes": 134,
+          "sha256": "0661e5e0b67b8f8408ab31ab5d073a78972fc1dc24a49992a64796557e4f9e53"
+        },
+        "2_Dense/model.safetensors": {
+          "bytes": 9437272,
+          "sha256": "c327f2acb00149676ade24a75e11eb6ebbd367f9ee050267ba56829d2979f702"
+        },
+        "3_Dense/config.json": {
+          "bytes": 134,
+          "sha256": "8c4575c49353d63fb907878856ba94384635c3b2711fd5b7439e7f71888c66fc"
+        },
+        "3_Dense/model.safetensors": {
+          "bytes": 9437272,
+          "sha256": "ffb6cc5162e11e2ce6bc2367e121ee3bbbc4e82e1ee26826bd7573d4948d81b8"
+        },
+        "added_tokens.json": {
+          "bytes": 35,
+          "sha256": "50b2f405ba56a26d4913fd772089992252d7f942123cc0a034d96424221ba946"
+        },
+        "config.json": {
+          "bytes": 1488,
+          "sha256": "8f863f76e2d9c710cc833dc92efa898c9adfd41031c786507cc6b0e49c2e3e68"
+        },
+        "config_sentence_transformers.json": {
+          "bytes": 997,
+          "sha256": "8eadac15526f83d8950aa8d962a7f4f6e3d678bea71689960194561f33a5f64f"
+        },
+        "model.safetensors": {
+          "bytes": 1211486072,
+          "sha256": "cbf5a78393b6a033e0b8a63a57549964f7ed5c6fbeb4ba0694214f36123f2fd2"
+        },
+        "modules.json": {
+          "bytes": 573,
+          "sha256": "5b5649645fb756dad1a8e2efe7872d3bb32bc00b93c95f276dd17f474eedccdc"
+        },
+        "sentence_bert_config.json": {
+          "bytes": 58,
+          "sha256": "5ea26221ce733ace29a3897360e7c6ac8816b2ca0f7306657d69e594fece7325"
+        },
+        "special_tokens_map.json": {
+          "bytes": 662,
+          "sha256": "2f7b0adf4fb469770bb1490e3e35df87b1dc578246c5e7e6fc76ecf33213a397"
+        },
+        "tokenizer.json": {
+          "bytes": 33385008,
+          "sha256": "6852f8d561078cc0cebe70ca03c5bfdd0d60a45f9d2e0e1e4cc05b68e9ec329e"
+        },
+        "tokenizer_config.json": {
+          "bytes": 1155346,
+          "sha256": "9076840490613047bc9115963ee96b7702018b0d26ba644240bf856efda93118"
+        }
+      },
+      "download_manifest_sha256": null,
+      "source": "rubq-retrieval",
+      "split": "test",
+      "corpus_count": 56826,
+      "query_count": 1692,
+      "dataset_hashes": {
+        "manifest.json": "6136758159077c45cab2c563fa849a178046b7507ae9149f34427542cd897dba",
+        "corpus.jsonl.gz": "2f9190cf536f4b75443ccff0ada714f950de735bdcf1c07acc7688d4fad2eae9",
+        "queries.jsonl": "d9f9c0c67ed68c41ad0fee9825f46e3890e0c62c922a9768c446379477a455ca",
+        "qrels.jsonl": "d8dc56ef55ebb7d14010f17b0f04708e7337f99730d7f2be6ea832cd6ff53b2d"
+      },
+      "embedding_dim": 768,
+      "compute_dtype": "bf16",
+      "stored_vector_dtype": "float32",
+      "query_prefix": "task: search result | query: ",
+      "document_prefix": "title: none | text: ",
+      "max_length": 512,
+      "title_handling": "prepend nonempty title + newline; EmbeddingGemma prefix title:none; RuBQ titles empty",
+      "batch_size": 64,
+      "seed": 42,
+      "load_seconds": 1.7011185209994437,
+      "documents": {
+        "seconds": 624.4265978030016,
+        "rows": 56826,
+        "truncated_rows": 725,
+        "post_prefix_input_tokens_capped": 7719464,
+        "vector_sha256": "158d43e7dd198d446badc7611a7f7db32a6c5d846ce20c958aa1fb18fe3aea82"
+      },
+      "queries": {
+        "seconds": 1.9380839549994562,
+        "rows": 1692,
+        "truncated_rows": 0,
+        "post_prefix_input_tokens_capped": 36762,
+        "vector_sha256": "ff6fe9e17542cbb25387339e62b3fcc683fd6a18fdf95dd4e6746652fca36a7b"
+      },
+      "retrieval": {
+        "method": "exact exhaustive normalized dot product",
+        "score_dtype": "float32",
+        "tf32": false,
+        "top_k": 100,
+        "exclude_identical_original_ids": true,
+        "tie_break": "corpus row order",
+        "seconds": 19.911404610000318
+      },
+      "vram_allocated_peak_mib": {
+        "encode": 1041.046875,
+        "search": 181.63818359375
+      },
+      "wall_seconds": 650.3423949829958,
+      "metrics": {
+        "nDCG@10": 0.6984296885534952,
+        "MRR@10": 0.6908040639423618,
+        "Recall@10": 0.8605130586513565,
+        "Hit@10": 0.9308510638297872,
+        "Precision@10": 0.14113475177304965,
+        "JudgedFractionOfReturned@10": 0.14113475177304965,
+        "nDCG@100": 0.7266812108579634,
+        "MRR@100": 0.6936035946870299,
+        "Recall@100": 0.9673013058651356,
+        "Hit@100": 0.9869976359338062,
+        "Precision@100": 0.016158392434988178,
+        "JudgedFractionOfReturned@100": 0.016158392434988178
+      },
+      "missing_run_queries": 0,
+      "run_sha256": "407177bcd434d8a74af454832cded0d02d9ee18cbaadc30ea5d17ffbf21e3982",
+      "runtime": {
+        "torch": "2.15.0+cu132",
+        "transformers": "5.22.2",
+        "sentence_transformers": "6.2.0",
+        "numpy": "2.5.4",
+        "cuda": "13.2",
+        "gpu": "NVIDIA GeForce RTX 3060"
+      },
+      "code_sha256": "dc3ef8e9726396ebfacbb1b073ab0f6e2eff36c2a553070b5ca5039a55b0370a",
+      "scorer_sha256": "65394d70a6e9409df5ba05d42de560a562696eb9613235a4790ad85a483a21cf",
+      "caveats": [
+        "Common 512-token track, not each model maximum context.",
+        "Single run; timing not a controlled hardware benchmark.",
+        "Model-training overlap with evaluation data must be audited; no guaranteed unseen-data claim.",
+        "No official MTEB parity or significance claim."
+      ]
+    },
+    {
+      "schema_version": 1,
+      "status": "complete",
+      "model_key": "e5",
+      "model_repo": "intfloat/multilingual-e5-base",
+      "model_revision": "d128750597153bb5987e10b1c3493a34e5a4502a",
+      "model_files": {
+        "1_Pooling/config.json": {
+          "bytes": 200,
+          "sha256": "f586ab6c734af7b8d14d898bfa7faa886f23b46f86dd1730514309893af13d75"
+        },
+        "config.json": {
+          "bytes": 694,
+          "sha256": "9dab198f24c8c0879e481cf7822005d5ecbceedbacb390ffafa594e28d31bac4"
+        },
+        "model.safetensors": {
+          "bytes": 1112201288,
+          "sha256": "a18a44fad1d0b46ded15928144138cff1135d5cc8233bdd90be5f18822de09a7"
+        },
+        "modules.json": {
+          "bytes": 387,
+          "sha256": "c6e29747481e8b5dd2b58401966aeac910de39092f90cda9a704b1545f902b04"
+        },
+        "sentence_bert_config.json": {
+          "bytes": 57,
+          "sha256": "948201d8329907aae938fa62f9ceeed53f5694dacc2b87b9f3b78b37ee986529"
+        },
+        "sentencepiece.bpe.model": {
+          "bytes": 5069051,
+          "sha256": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865"
+        },
+        "special_tokens_map.json": {
+          "bytes": 280,
+          "sha256": "06e405a36dfe4b9604f484f6a1e619af1a7f7d09e34a8555eb0b77b66318067f"
+        },
+        "tokenizer.json": {
+          "bytes": 17082660,
+          "sha256": "62c24cdc13d4c9952d63718d6c9fa4c287974249e16b7ade6d5a85e7bbb75626"
+        },
+        "tokenizer_config.json": {
+          "bytes": 418,
+          "sha256": "efb5c0d09722e5fe59a462cd2a9976ee216d55b037597d997cd3fe833216da15"
+        }
+      },
+      "download_manifest_sha256": "18fcb8c6f69a1c2ae6ad5c49d06382fdbe0adb7fa59090d7f13c08772eb32415",
+      "source": "rubq-retrieval",
+      "split": "test",
+      "corpus_count": 56826,
+      "query_count": 1692,
+      "dataset_hashes": {
+        "manifest.json": "6136758159077c45cab2c563fa849a178046b7507ae9149f34427542cd897dba",
+        "corpus.jsonl.gz": "2f9190cf536f4b75443ccff0ada714f950de735bdcf1c07acc7688d4fad2eae9",
+        "queries.jsonl": "d9f9c0c67ed68c41ad0fee9825f46e3890e0c62c922a9768c446379477a455ca",
+        "qrels.jsonl": "d8dc56ef55ebb7d14010f17b0f04708e7337f99730d7f2be6ea832cd6ff53b2d"
+      },
+      "embedding_dim": 768,
+      "compute_dtype": "fp16",
+      "stored_vector_dtype": "float32",
+      "query_prefix": "query: ",
+      "document_prefix": "passage: ",
+      "max_length": 512,
+      "title_handling": "prepend nonempty title + newline; EmbeddingGemma prefix title:none; RuBQ titles empty",
+      "batch_size": 64,
+      "seed": 42,
+      "load_seconds": 1.9491312509999261,
+      "documents": {
+        "seconds": 188.37891674399725,
+        "rows": 56826,
+        "truncated_rows": 587,
+        "post_prefix_input_tokens_capped": 7018539,
+        "vector_sha256": "53abda4c91186cf2b791ab0e2016f9ff32699a9b6c1db35203ac8497a9036e56"
+      },
+      "queries": {
+        "seconds": 0.6217009910033084,
+        "rows": 1692,
+        "truncated_rows": 0,
+        "post_prefix_input_tokens_capped": 29193,
+        "vector_sha256": "55116a67e8d67d4c81af3c73e82e66fd4fbe7e0eff0ebae08ee916c126ef130a"
+      },
+      "retrieval": {
+        "method": "exact exhaustive normalized dot product",
+        "score_dtype": "float32",
+        "tf32": false,
+        "top_k": 100,
+        "exclude_identical_original_ids": true,
+        "tie_break": "corpus row order",
+        "seconds": 19.611400088993832
+      },
+      "vram_allocated_peak_mib": {
+        "encode": 1082.49609375,
+        "search": 181.63818359375
+      },
+      "wall_seconds": 212.87133440400066,
+      "metrics": {
+        "nDCG@10": 0.6962455283990334,
+        "MRR@10": 0.7062560977897857,
+        "Recall@10": 0.8305189688168412,
+        "Hit@10": 0.9054373522458629,
+        "Precision@10": 0.13664302600472814,
+        "JudgedFractionOfReturned@10": 0.13664302600472814,
+        "nDCG@100": 0.7263938874975883,
+        "MRR@100": 0.7096570085141715,
+        "Recall@100": 0.9479806934594168,
+        "Hit@100": 0.9757683215130024,
+        "Precision@100": 0.015809692671394798,
+        "JudgedFractionOfReturned@100": 0.015809692671394798
+      },
+      "missing_run_queries": 0,
+      "run_sha256": "600b72266727856e99707e33d9cef7261687d46473cf9353639810a62189fbe7",
+      "runtime": {
+        "torch": "2.15.0+cu132",
+        "transformers": "5.22.2",
+        "sentence_transformers": "6.2.0",
+        "numpy": "2.5.4",
+        "cuda": "13.2",
+        "gpu": "NVIDIA GeForce RTX 3060"
+      },
+      "code_sha256": "dc3ef8e9726396ebfacbb1b073ab0f6e2eff36c2a553070b5ca5039a55b0370a",
+      "scorer_sha256": "65394d70a6e9409df5ba05d42de560a562696eb9613235a4790ad85a483a21cf",
+      "caveats": [
+        "Common 512-token track, not each model maximum context.",
+        "Single run; timing not a controlled hardware benchmark.",
+        "Model-training overlap with evaluation data must be audited; no guaranteed unseen-data claim.",
+        "No official MTEB parity or significance claim."
+      ]
+    },
+    {
+      "schema_version": 1,
+      "status": "complete",
+      "model_key": "bge",
+      "model_repo": "BAAI/bge-m3",
+      "model_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+      "model_files": {
+        "1_Pooling/config.json": {
+          "bytes": 191,
+          "sha256": "e54c164a07274f2eb45bb724f54a79d1efcc90c41573887cd9a29aeee0597352"
+        },
+        "config.json": {
+          "bytes": 687,
+          "sha256": "26159e7ad065073448460117eb24b7a4572f6f4e78eadff65dc0a11c052449fa"
+        },
+        "config_sentence_transformers.json": {
+          "bytes": 123,
+          "sha256": "1eef72430e7194a1e59680e635aed81ffa083f05668dbc5bb1c56c04c0999c38"
+        },
+        "modules.json": {
+          "bytes": 349,
+          "sha256": "84e40c8e006c9b1d6c122e02cba9b02458120b5fb0c87b746c41e0207cf642cf"
+        },
+        "pytorch_model.bin": {
+          "bytes": 2271145830,
+          "sha256": "b5e0ce3470abf5ef3831aa1bd5553b486803e83251590ab7ff35a117cf6aad38"
+        },
+        "sentence_bert_config.json": {
+          "bytes": 54,
+          "sha256": "eb9b44b13c0f52a3b3685c3b1cbdea1ba8b04bea123b98f61610048940776eb1"
+        },
+        "sentencepiece.bpe.model": {
+          "bytes": 5069051,
+          "sha256": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865"
+        },
+        "special_tokens_map.json": {
+          "bytes": 964,
+          "sha256": "8c785abebea9ae3257b61681b4e6fd8365ceafde980c21970d001e834cf10835"
+        },
+        "tokenizer.json": {
+          "bytes": 17098108,
+          "sha256": "21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08"
+        },
+        "tokenizer_config.json": {
+          "bytes": 444,
+          "sha256": "a62b2b6784f990259fddef5f16388693a8043be4f69179e6a5257eeb3f9abac4"
+        }
+      },
+      "download_manifest_sha256": "18fcb8c6f69a1c2ae6ad5c49d06382fdbe0adb7fa59090d7f13c08772eb32415",
+      "source": "rubq-retrieval",
+      "split": "test",
+      "corpus_count": 56826,
+      "query_count": 1692,
+      "dataset_hashes": {
+        "manifest.json": "6136758159077c45cab2c563fa849a178046b7507ae9149f34427542cd897dba",
+        "corpus.jsonl.gz": "2f9190cf536f4b75443ccff0ada714f950de735bdcf1c07acc7688d4fad2eae9",
+        "queries.jsonl": "d9f9c0c67ed68c41ad0fee9825f46e3890e0c62c922a9768c446379477a455ca",
+        "qrels.jsonl": "d8dc56ef55ebb7d14010f17b0f04708e7337f99730d7f2be6ea832cd6ff53b2d"
+      },
+      "embedding_dim": 1024,
+      "compute_dtype": "fp16",
+      "stored_vector_dtype": "float32",
+      "query_prefix": "",
+      "document_prefix": "",
+      "max_length": 512,
+      "title_handling": "prepend nonempty title + newline; EmbeddingGemma prefix title:none; RuBQ titles empty",
+      "batch_size": 64,
+      "seed": 42,
+      "load_seconds": 2.5311568599936436,
+      "documents": {
+        "seconds": 514.1716139199998,
+        "rows": 56826,
+        "truncated_rows": 580,
+        "post_prefix_input_tokens_capped": 6906058,
+        "vector_sha256": "1403591f79587d44f136c9e62133c104d2fdccb4fe836204075e31cebeb710dd"
+      },
+      "queries": {
+        "seconds": 1.31464571399556,
+        "rows": 1692,
+        "truncated_rows": 0,
+        "post_prefix_input_tokens_capped": 24117,
+        "vector_sha256": "d0eb139f455b0845bb3d285c9c1195923e5b84eac599e91acd6e0e04e5b6dbdc"
+      },
+      "retrieval": {
+        "method": "exact exhaustive normalized dot product",
+        "score_dtype": "float32",
+        "tf32": false,
+        "top_k": 100,
+        "exclude_identical_original_ids": true,
+        "tie_break": "corpus row order",
+        "seconds": 19.82569053900079
+      },
+      "vram_allocated_peak_mib": {
+        "encode": 1803.5322265625,
+        "search": 237.18701171875
+      },
+      "wall_seconds": 551.117737710003,
+      "metrics": {
+        "nDCG@10": 0.7132258413502883,
+        "MRR@10": 0.7258593192990356,
+        "Recall@10": 0.8405521783181358,
+        "Hit@10": 0.9125295508274232,
+        "Precision@10": 0.13817966903073287,
+        "JudgedFractionOfReturned@10": 0.13817966903073287,
+        "nDCG@100": 0.7419870225073393,
+        "MRR@100": 0.72899019808434,
+        "Recall@100": 0.9526145446358213,
+        "Hit@100": 0.9775413711583925,
+        "Precision@100": 0.015886524822695036,
+        "JudgedFractionOfReturned@100": 0.015886524822695036
+      },
+      "missing_run_queries": 0,
+      "run_sha256": "50cec8b4b6ac4b979ef692dc7ad7a3170345486ce30ff26922b91cb680cef363",
+      "runtime": {
+        "torch": "2.15.0+cu132",
+        "transformers": "5.22.2",
+        "sentence_transformers": "6.2.0",
+        "numpy": "2.5.4",
+        "cuda": "13.2",
+        "gpu": "NVIDIA GeForce RTX 3060"
+      },
+      "code_sha256": "dc3ef8e9726396ebfacbb1b073ab0f6e2eff36c2a553070b5ca5039a55b0370a",
+      "scorer_sha256": "65394d70a6e9409df5ba05d42de560a562696eb9613235a4790ad85a483a21cf",
+      "caveats": [
+        "Common 512-token track, not each model maximum context.",
+        "Single run; timing not a controlled hardware benchmark.",
+        "Model-training overlap with evaluation data must be audited; no guaranteed unseen-data claim.",
+        "No official MTEB parity or significance claim."
+      ]
+    },
+    {
+      "schema_version": 1,
+      "status": "complete",
+      "model_key": "qwen-embedding",
+      "model_repo": "Qwen/Qwen3-Embedding-0.6B",
+      "model_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+      "model_files": {
+        "1_Pooling/config.json": {
+          "bytes": 313,
+          "sha256": "37bf193fa101f19101bfad9c31d3eb0f786e247b7b1e5cb7f007d730eed1ddbd"
+        },
+        "config.json": {
+          "bytes": 727,
+          "sha256": "b5bf1f51fc45be473a54718cef92448d90a1be001bf9b9a44b8c7f10a19feaa9"
+        },
+        "config_sentence_transformers.json": {
+          "bytes": 215,
+          "sha256": "10667c72ddb772627bf1780cb7f86af8e2ae0032b8c243c731172064105c6961"
+        },
+        "generation_config.json": {
+          "bytes": 117,
+          "sha256": "28396d421a2108acce96383f6a7de78008f7f1b17f807958f3c14c51dbfb65fb"
+        },
+        "merges.txt": {
+          "bytes": 1671853,
+          "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+        },
+        "model.safetensors": {
+          "bytes": 1191586416,
+          "sha256": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd"
+        },
+        "modules.json": {
+          "bytes": 349,
+          "sha256": "84e40c8e006c9b1d6c122e02cba9b02458120b5fb0c87b746c41e0207cf642cf"
+        },
+        "tokenizer.json": {
+          "bytes": 11423705,
+          "sha256": "def76fb086971c7867b829c23a26261e38d9d74e02139253b38aeb9df8b4b50a"
+        },
+        "tokenizer_config.json": {
+          "bytes": 9706,
+          "sha256": "253153d0738ceb4c668d2eff957714dd2bea0b56de772a9fdccd96cbf517e6a0"
+        },
+        "vocab.json": {
+          "bytes": 2776833,
+          "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+        }
+      },
+      "download_manifest_sha256": "18fcb8c6f69a1c2ae6ad5c49d06382fdbe0adb7fa59090d7f13c08772eb32415",
+      "source": "rubq-retrieval",
+      "split": "test",
+      "corpus_count": 56826,
+      "query_count": 1692,
+      "dataset_hashes": {
+        "manifest.json": "6136758159077c45cab2c563fa849a178046b7507ae9149f34427542cd897dba",
+        "corpus.jsonl.gz": "2f9190cf536f4b75443ccff0ada714f950de735bdcf1c07acc7688d4fad2eae9",
+        "queries.jsonl": "d9f9c0c67ed68c41ad0fee9825f46e3890e0c62c922a9768c446379477a455ca",
+        "qrels.jsonl": "d8dc56ef55ebb7d14010f17b0f04708e7337f99730d7f2be6ea832cd6ff53b2d"
+      },
+      "embedding_dim": 1024,
+      "compute_dtype": "bf16",
+      "stored_vector_dtype": "float32",
+      "query_prefix": "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:",
+      "document_prefix": "",
+      "max_length": 512,
+      "title_handling": "prepend nonempty title + newline; EmbeddingGemma prefix title:none; RuBQ titles empty",
+      "batch_size": 64,
+      "seed": 42,
+      "load_seconds": 0.8388542070024414,
+      "documents": {
+        "seconds": 1536.7822629479997,
+        "rows": 56826,
+        "truncated_rows": 1601,
+        "post_prefix_input_tokens_capped": 9223351,
+        "vector_sha256": "fea5cb8a2fa1d711d1794627c28611d8ae5acb4a0ccc7ae096fdc93816ea7819"
+      },
+      "queries": {
+        "seconds": 5.449545825002133,
+        "rows": 1692,
+        "truncated_rows": 0,
+        "post_prefix_input_tokens_capped": 62913,
+        "vector_sha256": "9e38de51d6999aa957e376cc56cf012f6109a9b3c7b84e7faf03932dcf0095f3"
+      },
+      "retrieval": {
+        "method": "exact exhaustive normalized dot product",
+        "score_dtype": "float32",
+        "tf32": false,
+        "top_k": 100,
+        "exclude_identical_original_ids": true,
+        "tie_break": "corpus row order",
+        "seconds": 20.263104948993714
+      },
+      "vram_allocated_peak_mib": {
+        "encode": 2017.123046875,
+        "search": 237.18701171875
+      },
+      "wall_seconds": 1576.2683729400014,
+      "metrics": {
+        "nDCG@10": 0.6667017821341952,
+        "MRR@10": 0.6813829787234044,
+        "Recall@10": 0.8001252392209839,
+        "Hit@10": 0.8865248226950354,
+        "Precision@10": 0.13061465721040189,
+        "JudgedFractionOfReturned@10": 0.13061465721040189,
+        "nDCG@100": 0.6994923328585282,
+        "MRR@100": 0.6849949532828495,
+        "Recall@100": 0.9288556793875943,
+        "Hit@100": 0.9633569739952719,
+        "Precision@100": 0.015484633569739953,
+        "JudgedFractionOfReturned@100": 0.015484633569739953
+      },
+      "missing_run_queries": 0,
+      "run_sha256": "21f5e0e41fc9b8dfee81e7e992a7e7195327887866919645dea14f17170ed99e",
+      "runtime": {
+        "torch": "2.15.0+cu132",
+        "transformers": "5.22.2",
+        "sentence_transformers": "6.2.0",
+        "numpy": "2.5.4",
+        "cuda": "13.2",
+        "gpu": "NVIDIA GeForce RTX 3060"
+      },
+      "code_sha256": "dc3ef8e9726396ebfacbb1b073ab0f6e2eff36c2a553070b5ca5039a55b0370a",
+      "scorer_sha256": "65394d70a6e9409df5ba05d42de560a562696eb9613235a4790ad85a483a21cf",
+      "caveats": [
+        "Common 512-token track, not each model maximum context.",
+        "Single run; timing not a controlled hardware benchmark.",
+        "Model-training overlap with evaluation data must be audited; no guaranteed unseen-data claim.",
+        "No official MTEB parity or significance claim."
+      ]
+    }
+  ],
+  "notes": [
+    "All models share common maximum 512-token budget with model-specific prefixes.",
+    "Mixed fp16/bf16 model compute; stored vectors and exhaustive search float32.",
+    "One run: no statistical significance or controlled throughput claim.",
+    "BM25 comparison has a separate summary; no cross-source aggregate.",
+    "Partial session-bound run was retained and not used.",
+    "No corpus/query text, vector data, weights or credentials in this export.",
+    "Possible training overlap; no guaranteed unseen-data or official MTEB parity claim."
+  ]
+}

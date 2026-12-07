@@ -1,0 +1,16 @@
+{
+ "model": "unsloth/embeddinggemma-300m",
+ "dtype": "bf16",
+ "batch": 64,
+ "chunks": 159648,
+ "dim": 768,
+ "seconds": 1637.2,
+ "chunks_per_s": 97.5,
+ "tokens_per_s": 28897,
+ "vram_peak_mb": 1293,
+ "load_s": 3.9,
+ "nan_rows": 0,
+ "torch": "2.15.0+cu132",
+ "gpu": "NVIDIA GeForce RTX 3060",
+ "chunks_file": "$RAG_CORPUS_DIR/chunks/chunks-400.jsonl"
+}

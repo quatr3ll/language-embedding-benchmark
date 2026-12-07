@@ -1,0 +1,16 @@
+{
+ "model": "microsoft/harrier-oss-v1-270m",
+ "dtype": "bf16",
+ "batch": 64,
+ "chunks": 159648,
+ "dim": 640,
+ "seconds": 1272.5,
+ "chunks_per_s": 125.5,
+ "tokens_per_s": 37178,
+ "vram_peak_mb": 1167,
+ "load_s": 4.3,
+ "nan_rows": 0,
+ "torch": "2.15.0+cu132",
+ "gpu": "NVIDIA GeForce RTX 3060",
+ "chunks_file": "$RAG_CORPUS_DIR/chunks/chunks-400.jsonl"
+}

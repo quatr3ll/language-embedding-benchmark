@@ -1,0 +1,43 @@
+{
+  "source": "rubq-retrieval",
+  "split": "test",
+  "corpus_scope": "original_full_corpus",
+  "corpus_count": 56826,
+  "queries": 1692,
+  "missing_run_queries": 0,
+  "metrics": {
+    "nDCG@10": 0.3411942234496025,
+    "MRR@10": 0.34963155277871594,
+    "Recall@10": 0.46567882472137795,
+    "Hit@10": 0.5803782505910166,
+    "Precision@10": 0.074822695035461,
+    "JudgedFractionOfReturned@10": 0.074822695035461,
+    "nDCG@100": 0.39428999063051234,
+    "MRR@100": 0.3582942797277357,
+    "Recall@100": 0.6841846785995722,
+    "Hit@100": 0.7777777777777778,
+    "Precision@100": 0.01124113475177305,
+    "JudgedFractionOfReturned@100": 0.011242303795495285
+  },
+  "status": "complete",
+  "retriever": "SQLite FTS5 BM25",
+  "top_k": 100,
+  "returned_rows": 169191,
+  "tokenizer": "unicode61 remove_diacritics 2; unique OR tokens; no stemming, stopwords or translation",
+  "weights": {"title": 1, "text": 1},
+  "tie_break": "original corpus row order",
+  "ignore_equal_original_ids": true,
+  "seconds": 50.115187418999994,
+  "sqlite_version": "3.54.0",
+  "python_version": "3.14.9",
+  "baseline_code_sha256": "6898003c615fa4ac493f54cf00be74330cf548e60ea593cf60a3a52e1f01f21b",
+  "scoring_code_sha256": "65394d70a6e9409df5ba05d42de560a562696eb9613235a4790ad85a483a21cf",
+  "dataset_sha256": {
+    "manifest.json": "6136758159077c45cab2c563fa849a178046b7507ae9149f34427542cd897dba",
+    "queries.jsonl": "d9f9c0c67ed68c41ad0fee9825f46e3890e0c62c922a9768c446379477a455ca",
+    "qrels.jsonl": "d8dc56ef55ebb7d14010f17b0f04708e7337f99730d7f2be6ea832cd6ff53b2d",
+    "corpus.jsonl.gz": "2f9190cf536f4b75443ccff0ada714f950de735bdcf1c07acc7688d4fad2eae9"
+  },
+  "run_sha256": "0f31d7a6eeb9ee2a91bd5968b40e5d3b88a13e44f15db89c326bac66cced478b",
+  "limitation": "Untuned lexical baseline, not official leaderboard parity or a tuned multilingual BM25 implementation."
+}

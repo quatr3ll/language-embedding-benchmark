@@ -1,0 +1,22 @@
+language penalty nDCG@10: query-bootstrap CI vs passage-cluster CI
+bge             en-ru Δ +0.0262  q-CI +0.0175…+0.0355  cluster-CI +0.0173…+0.0353  holm True
+bge             en-sk Δ +0.0279  q-CI +0.0194…+0.0369  cluster-CI +0.0192…+0.0372  holm True
+gemma           en-ru Δ +0.0235  q-CI +0.0156…+0.0318  cluster-CI +0.0152…+0.0322  holm True
+gemma           en-sk Δ +0.1532  q-CI +0.1338…+0.1735  cluster-CI +0.1315…+0.1760  holm True
+e5              en-ru Δ +0.0845  q-CI +0.0698…+0.0998  cluster-CI +0.0689…+0.1009  holm True
+e5              en-sk Δ +0.0951  q-CI +0.0792…+0.1118  cluster-CI +0.0767…+0.1142  holm True
+harrier         en-ru Δ +0.0572  q-CI +0.0460…+0.0691  cluster-CI +0.0444…+0.0708  holm True
+harrier         en-sk Δ +0.0950  q-CI +0.0795…+0.1110  cluster-CI +0.0774…+0.1128  holm True
+granite         en-ru Δ +0.0866  q-CI +0.0715…+0.1018  cluster-CI +0.0707…+0.1030  holm True
+granite         en-sk Δ +0.0862  q-CI +0.0710…+0.1019  cluster-CI +0.0695…+0.1038  holm True
+qwen-embedding  en-ru Δ +0.0416  q-CI +0.0316…+0.0522  cluster-CI +0.0317…+0.0520  holm True
+qwen-embedding  en-sk Δ +0.1431  q-CI +0.1238…+0.1625  cluster-CI +0.1218…+0.1657  holm True
+en SIG: bge>granite, gemma>granite, e5>granite, harrier>granite, qwen-embedding>granite
+en n.s.: bge~gemma, bge~e5, bge~harrier, bge~qwen-embedding, gemma~e5, gemma~harrier, gemma~qwen-embedding, e5~harrier, e5~qwen-embedding, harrier~qwen-embedding
+en sig pairs whose cluster CI covers 0: []
+ru SIG: gemma>bge, bge>e5, bge>harrier, bge>granite, gemma>e5, gemma>harrier, gemma>granite, gemma>qwen-embedding, harrier>e5, e5>granite, qwen-embedding>e5, harrier>granite, qwen-embedding>harrier, qwen-embedding>granite
+ru n.s.: bge~qwen-embedding
+ru sig pairs whose cluster CI covers 0: []
+sk SIG: bge>gemma, bge>e5, bge>harrier, bge>granite, bge>qwen-embedding, e5>gemma, harrier>gemma, granite>gemma, e5>qwen-embedding, harrier>qwen-embedding, granite>qwen-embedding
+sk n.s.: gemma~qwen-embedding, e5~harrier, e5~granite, harrier~granite
+sk sig pairs whose cluster CI covers 0: []

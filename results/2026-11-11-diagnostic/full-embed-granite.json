@@ -1,0 +1,16 @@
+{
+ "model": "ibm-granite/granite-embedding-311m-multilingual-r2",
+ "dtype": "fp16",
+ "batch": 64,
+ "chunks": 159648,
+ "dim": 768,
+ "seconds": 989.5,
+ "chunks_per_s": 161.3,
+ "tokens_per_s": 47814,
+ "vram_peak_mb": 1436,
+ "load_s": 2.7,
+ "nan_rows": 0,
+ "torch": "2.15.0+cu132",
+ "gpu": "NVIDIA GeForce RTX 3060",
+ "chunks_file": "$RAG_CORPUS_DIR/chunks/chunks-400.jsonl"
+}

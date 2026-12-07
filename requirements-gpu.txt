@@ -1,0 +1,18 @@
+# GPU encoding, dense retrieval evaluation, tokenizer chunking, and CPU ONNX/OpenVINO probes.
+# Install after base dependencies: pip install -r requirements.txt -r requirements-gpu.txt
+-r requirements.txt
+
+# GPU dense retrieval (eval/dense_qrels.py, eval/tech_dense.py, embed/embed.py, annotation/a5_encode.py):
+torch
+transformers
+sentence-transformers
+
+# Tokenizer-based chunking (corpus/chunk.py) and CPU speed benchmark (embed/cpu_speed_bench.py):
+tokenizers
+
+# Optional CPU inference backends for embed/cpu_speed_bench.py:
+onnxruntime
+openvino
+
+# Note: google/embeddinggemma-2 imports pillow and torchvision even for text-only encoding;
+# eval/dense_gguf.py additionally requires an external llama-server binary from llama.cpp.

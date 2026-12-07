@@ -1,0 +1,372 @@
+{
+  "schema_version": 1,
+  "source": "belebele",
+  "split": "test",
+  "query_count": 900,
+  "resamples": 10000,
+  "permutations": 10000,
+  "seed": 42,
+  "alpha": 0.05,
+  "interval": "percentile bootstrap over queries",
+  "pair_test": "two-sided paired sign-flip randomization; Holm across pairs per metric",
+  "resampling_unit": "query (assumed independent)",
+  "code_sha256": "f43e224256b2dce505dde1f9e962d51f79e35fc8e542f506a16492ef52ef7504",
+  "numpy": "2.5.4",
+  "inputs": {
+    "en": {
+      "path": "$DATA_ROOT/belebele-dense-512-20261112/eng_Latn-eng_Latn/granite/scores/results.json",
+      "sha256": "9f23f2b643a404914c47e15f448319ab6ddcb5cf57967bbb1088fc69bccd1369",
+      "run_tag": "dense_granite",
+      "run_sha256": "69fbe2b2ac8365cefb3211916c6c807151c06d5169c4671c92ae9ebd806f0e7c",
+      "source": "belebele",
+      "split": "test"
+    },
+    "ru": {
+      "path": "$DATA_ROOT/belebele-dense-512-20261112/eng_Latn-rus_Cyrl/granite/scores/results.json",
+      "sha256": "5a795c85d536f3b3646ca8a0768a6994c78ad03e22d2fb4420ba3cf9d98c8c3b",
+      "run_tag": "dense_granite",
+      "run_sha256": "5e3a6156867842106c55128b3d1463918d1275dce016008d8512ec040b7e89b0",
+      "source": "belebele",
+      "split": "test"
+    },
+    "sk": {
+      "path": "$DATA_ROOT/belebele-dense-512-20261112/eng_Latn-slk_Latn/granite/scores/results.json",
+      "sha256": "4ac2de151bbc733042231d1bed6199a840362635e6599fc6b2e8e89ef4be7dff",
+      "run_tag": "dense_granite",
+      "run_sha256": "0a0fb2c91867597e7f99fafcbd0188f917e6172f63e5c2699ff5879dfa7c6176",
+      "source": "belebele",
+      "split": "test"
+    }
+  },
+  "labels": {
+    "en": "English",
+    "ru": "Russian",
+    "sk": "Slovak"
+  },
+  "per_metric": {
+    "nDCG@10": {
+      "models": [
+        {
+          "model": "en",
+          "mean": 0.931216988328822,
+          "ci_low": 0.9176107367804189,
+          "ci_high": 0.944182449101094,
+          "bootstrap_share_rank1": 1.0,
+          "rank_interval": [
+            1,
+            1
+          ]
+        },
+        {
+          "model": "ru",
+          "mean": 0.8445861983353363,
+          "ci_low": 0.8253705649191908,
+          "ci_high": 0.8634093763979019,
+          "bootstrap_share_rank1": 0.0,
+          "rank_interval": [
+            2,
+            3
+          ]
+        },
+        {
+          "model": "sk",
+          "mean": 0.8450473475069429,
+          "ci_low": 0.8248777764742792,
+          "ci_high": 0.8649009041492394,
+          "bootstrap_share_rank1": 0.0,
+          "rank_interval": [
+            2,
+            3
+          ]
+        }
+      ],
+      "pairs": [
+        {
+          "a": "en",
+          "b": "ru",
+          "mean_diff": 0.08663078999348571,
+          "ci_low": 0.07154201401993387,
+          "ci_high": 0.1017668657479523,
+          "a_better": 178,
+          "ties": 697,
+          "b_better": 25,
+          "p_sign_flip": 9.999000099990002e-05,
+          "p_holm": 0.00029997000299970003,
+          "ci_excludes_zero": true,
+          "significant_holm": true
+        },
+        {
+          "a": "en",
+          "b": "sk",
+          "mean_diff": 0.08616964082187906,
+          "ci_low": 0.07101439142479696,
+          "ci_high": 0.1019235883424612,
+          "a_better": 161,
+          "ties": 716,
+          "b_better": 23,
+          "p_sign_flip": 9.999000099990002e-05,
+          "p_holm": 0.00029997000299970003,
+          "ci_excludes_zero": true,
+          "significant_holm": true
+        },
+        {
+          "a": "ru",
+          "b": "sk",
+          "mean_diff": -0.0004611491716066506,
+          "ci_low": -0.017532077050779728,
+          "ci_high": 0.017080981496059747,
+          "a_better": 128,
+          "ties": 647,
+          "b_better": 125,
+          "p_sign_flip": 0.9571042895710429,
+          "p_holm": 0.9571042895710429,
+          "ci_excludes_zero": false,
+          "significant_holm": false
+        }
+      ]
+    },
+    "MRR@10": {
+      "models": [
+        {
+          "model": "en",
+          "mean": 0.9168434744268078,
+          "ci_low": 0.9010298831569665,
+          "ci_high": 0.9321523919753089,
+          "bootstrap_share_rank1": 1.0,
+          "rank_interval": [
+            1,
+            1
+          ]
+        },
+        {
+          "model": "ru",
+          "mean": 0.8148985890652557,
+          "ci_low": 0.7921623346560843,
+          "ci_high": 0.8365152777777783,
+          "bootstrap_share_rank1": 0.0,
+          "rank_interval": [
+            2,
+            3
+          ]
+        },
+        {
+          "model": "sk",
+          "mean": 0.8199387125220459,
+          "ci_low": 0.7977541225749558,
+          "ci_high": 0.842083002645503,
+          "bootstrap_share_rank1": 0.0,
+          "rank_interval": [
+            2,
+            3
+          ]
+        }
+      ],
+      "pairs": [
+        {
+          "a": "en",
+          "b": "ru",
+          "mean_diff": 0.10194488536155204,
+          "ci_low": 0.08439729938271551,
+          "ci_high": 0.11993960537918802,
+          "a_better": 178,
+          "ties": 697,
+          "b_better": 25,
+          "p_sign_flip": 9.999000099990002e-05,
+          "p_holm": 0.00029997000299970003,
+          "ci_excludes_zero": true,
+          "significant_holm": true
+        },
+        {
+          "a": "en",
+          "b": "sk",
+          "mean_diff": 0.09690476190476191,
+          "ci_low": 0.07992243165784824,
+          "ci_high": 0.11450319664902989,
+          "a_better": 161,
+          "ties": 716,
+          "b_better": 23,
+          "p_sign_flip": 9.999000099990002e-05,
+          "p_holm": 0.00029997000299970003,
+          "ci_excludes_zero": true,
+          "significant_holm": true
+        },
+        {
+          "a": "ru",
+          "b": "sk",
+          "mean_diff": -0.005040123456790126,
+          "ci_low": -0.02505458553791842,
+          "ci_high": 0.014631525573192333,
+          "a_better": 128,
+          "ties": 647,
+          "b_better": 125,
+          "p_sign_flip": 0.6203379662033797,
+          "p_holm": 0.6203379662033797,
+          "ci_excludes_zero": false,
+          "significant_holm": false
+        }
+      ]
+    },
+    "Recall@10": {
+      "models": [
+        {
+          "model": "en",
+          "mean": 0.9755555555555555,
+          "ci_low": 0.9644444444444444,
+          "ci_high": 0.9855555555555555,
+          "bootstrap_share_rank1": 1.0,
+          "rank_interval": [
+            1,
+            1
+          ]
+        },
+        {
+          "model": "ru",
+          "mean": 0.9355555555555556,
+          "ci_low": 0.9188888888888889,
+          "ci_high": 0.9511111111111111,
+          "bootstrap_share_rank1": 0.0,
+          "rank_interval": [
+            2,
+            3
+          ]
+        },
+        {
+          "model": "sk",
+          "mean": 0.9244444444444444,
+          "ci_low": 0.9066666666666666,
+          "ci_high": 0.9411111111111111,
+          "bootstrap_share_rank1": 0.0,
+          "rank_interval": [
+            2,
+            3
+          ]
+        }
+      ],
+      "pairs": [
+        {
+          "a": "en",
+          "b": "ru",
+          "mean_diff": 0.04,
+          "ci_low": 0.026666666666666727,
+          "ci_high": 0.054444444444444406,
+          "a_better": 38,
+          "ties": 860,
+          "b_better": 2,
+          "p_sign_flip": 9.999000099990002e-05,
+          "p_holm": 0.00029997000299970003,
+          "ci_excludes_zero": true,
+          "significant_holm": true
+        },
+        {
+          "a": "en",
+          "b": "sk",
+          "mean_diff": 0.051111111111111114,
+          "ci_low": 0.03555555555555556,
+          "ci_high": 0.06777777777777771,
+          "a_better": 50,
+          "ties": 846,
+          "b_better": 4,
+          "p_sign_flip": 9.999000099990002e-05,
+          "p_holm": 0.00029997000299970003,
+          "ci_excludes_zero": true,
+          "significant_holm": true
+        },
+        {
+          "a": "ru",
+          "b": "sk",
+          "mean_diff": 0.011111111111111112,
+          "ci_low": -0.006666666666666599,
+          "ci_high": 0.028888888888888964,
+          "a_better": 37,
+          "ties": 836,
+          "b_better": 27,
+          "p_sign_flip": 0.25837416258374163,
+          "p_holm": 0.25837416258374163,
+          "ci_excludes_zero": false,
+          "significant_holm": false
+        }
+      ]
+    },
+    "Recall@100": {
+      "models": [
+        {
+          "model": "en",
+          "mean": 0.9966666666666667,
+          "ci_low": 0.9922222222222222,
+          "ci_high": 1.0,
+          "bootstrap_share_rank1": 0.9774,
+          "rank_interval": [
+            1,
+            1
+          ]
+        },
+        {
+          "model": "ru",
+          "mean": 0.9922222222222222,
+          "ci_low": 0.9855555555555555,
+          "ci_high": 0.9977777777777778,
+          "bootstrap_share_rank1": 0.0226,
+          "rank_interval": [
+            2,
+            3
+          ]
+        },
+        {
+          "model": "sk",
+          "mean": 0.9877777777777778,
+          "ci_low": 0.98,
+          "ci_high": 0.9944444444444445,
+          "bootstrap_share_rank1": 0.0,
+          "rank_interval": [
+            2,
+            3
+          ]
+        }
+      ],
+      "pairs": [
+        {
+          "a": "en",
+          "b": "ru",
+          "mean_diff": 0.0044444444444444444,
+          "ci_low": 0.0,
+          "ci_high": 0.010000000000000009,
+          "a_better": 5,
+          "ties": 894,
+          "b_better": 1,
+          "p_sign_flip": 0.21237876212378762,
+          "p_holm": 0.42475752424757524,
+          "ci_excludes_zero": false,
+          "significant_holm": false
+        },
+        {
+          "a": "en",
+          "b": "sk",
+          "mean_diff": 0.008888888888888889,
+          "ci_low": 0.0033333333333332993,
+          "ci_high": 0.015555555555555545,
+          "a_better": 8,
+          "ties": 892,
+          "b_better": 0,
+          "p_sign_flip": 0.0098990100989901,
+          "p_holm": 0.029697030296970302,
+          "ci_excludes_zero": true,
+          "significant_holm": true
+        },
+        {
+          "a": "ru",
+          "b": "sk",
+          "mean_diff": 0.0044444444444444444,
+          "ci_low": -0.0022222222222222365,
+          "ci_high": 0.011111111111111183,
+          "a_better": 7,
+          "ties": 890,
+          "b_better": 3,
+          "p_sign_flip": 0.35106489351064896,
+          "p_holm": 0.42475752424757524,
+          "ci_excludes_zero": false,
+          "significant_holm": false
+        }
+      ]
+    }
+  }
+}
