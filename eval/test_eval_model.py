@@ -220,7 +220,7 @@ class EvalModelTests(unittest.TestCase):
             self.assertEqual([r['split'] for r in summary['runs']], ['ru'])
             self.assertIn('Recall@100', summary['runs'][0]['metrics'])
             self.assertEqual(summary['language_penalties'], [])
-            self.assertNotIn('—', md)
+            self.assertNotIn('—', md.split('## Reference comparison')[0])
 
             # Corrupt queries.jsonl -> checksum mismatch must fail fast
             with (ds / 'queries.jsonl').open('a', encoding='utf-8') as f:
@@ -316,6 +316,24 @@ class EvalModelTests(unittest.TestCase):
                         with self.assertRaises(SystemExit) as ctx:
                             em.main(bad_args)
                         self.assertEqual(ctx.exception.code, 2)
+
+    def test_undergraded_technical_scores_get_no_rank(self):
+        def row(dataset, source, split, judged):
+            return {'dataset': dataset, 'source': source, 'split': split, 'queries': 1, 'metrics': {
+                'nDCG@10': 0.3, 'MRR@10': 0.3, 'Recall@10': 0.3, 'JudgedFractionOfReturned@10': judged}}
+
+        def render(*rows):
+            return em.render_markdown('m', {
+                'encoder': {'backend': 'b', 'model': 'm', 'max_length': 512}, 'query_prefix': '',
+                'document_prefix': '', 'wall_seconds': 1.0, 'runs': rows, 'language_penalties': []})
+
+        low = render(row('tech-en', 'ru-tech-en', 'ru', 0.949))
+        self.assertIn('| tech-en/ru | 0.3000 | provisional, 94% graded | EmbeddingGemma-300M (0.4860) | — |', low)
+        self.assertIn('**Provisional**', low)
+        full = render(row('tech-en', 'ru-tech-en', 'ru', 0.95), row('eng_Latn-rus_Cyrl', 'belebele', 'test', 0.1))
+        self.assertIn('| tech-en/ru | 0.3000 | 9/10 |', full)
+        self.assertIn('| belebele/eng_Latn-rus_Cyrl | 0.3000 | 9/10 |', full)
+        self.assertNotIn('rovisional', full)
 
 
 if __name__ == '__main__':

@@ -14,6 +14,7 @@ import argparse
 import gc
 import importlib.util
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -121,6 +122,10 @@ REFERENCE_NDCG10 = {
         'Harrier-270M': 0.188, 'multilingual-E5-base': 0.168, 'BM25': 0.115,
     },
 }
+
+
+# Below this graded share of the top 10, technical scores get no rank.
+MIN_JUDGED = 0.95
 
 
 def sanitize_tag(name):
@@ -467,7 +472,13 @@ def render_markdown(model_label, summary):
             higher = sum(1 for v in ref.values() if v > score)
             rank = higher + 1
             best_name, best_val = max(ref.items(), key=lambda kv: kv[1])
-            comparisons.append((ref_key, score, rank, len(ref) + 1, best_name, best_val))
+            judged = r['metrics']['JudgedFractionOfReturned@10']
+            # Ungraded technical results count as misses, so a rank would be unfair. RuBQ and
+            # Belebele only label the right answers, and that is fine for them.
+            provisional = ref_key.startswith('tech-') and judged < MIN_JUDGED
+            place = f'provisional, {math.floor(judged * 100)}% graded' if provisional else f'{rank}/{len(ref) + 1}'
+            delta = '—' if provisional else f'{score - best_val:+.4f}'
+            comparisons.append((ref_key, score, place, best_name, best_val, delta, provisional))
     if comparisons:
         lines += [
             '',
@@ -476,8 +487,11 @@ def render_markdown(model_label, summary):
             '| Track | Your nDCG@10 | Rank vs baselines | Best published baseline | Δ vs best |',
             '| --- | ---: | ---: | --- | ---: |',
         ]
-        for key, score, rank, total, best_name, best_val in comparisons:
-            lines.append(f'| {key} | {score:.4f} | {rank}/{total} | {best_name} ({best_val:.4f}) | {score - best_val:+.4f} |')
+        for key, score, place, best_name, best_val, delta, _ in comparisons:
+            lines.append(f'| {key} | {score:.4f} | {place} | {best_name} ({best_val:.4f}) | {delta} |')
+        if any(c[-1] for c in comparisons):
+            lines += ['', '**Provisional** means this model found many chunks that nobody has graded yet. They count as '
+                      'misses, so the real score may be higher.']
     lines.append('')
     return '\n'.join(lines)
 

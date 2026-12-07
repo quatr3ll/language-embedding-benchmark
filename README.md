@@ -65,7 +65,8 @@ size of EmbeddingGemma-300M takes about 12 minutes. It works without a GPU too, 
 - **GGUF:** replace `--model` with `--gguf model.gguf --llama-server /path/to/llama-server`.
 
 A new model may find chunks I haven't graded yet. Until they are graded they count
-as misses, so its real score on the technical docs may be higher.
+as misses, so its real score on the technical docs may be higher. If there are many,
+the report says "provisional" instead of showing a rank.
 
 ## How it was made
 
