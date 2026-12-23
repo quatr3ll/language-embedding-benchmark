@@ -374,7 +374,7 @@ def make_gguf_encoder(gguf_path, llama_server, log_path, batch=32, max_length=51
 
 
 def _reference_key(dataset_name, source, split):
-    if source == 'rubq' and split == 'test':
+    if source in ('rubq', 'rubq-retrieval') and split == 'test':
         return 'rubq/test'
     if source == 'belebele':
         for pair in ('eng_Latn-eng_Latn', 'eng_Latn-rus_Cyrl', 'eng_Latn-slk_Latn'):

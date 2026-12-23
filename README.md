@@ -1,131 +1,99 @@
-# language-embedding-benchmark
+# Language Embedding Benchmark
 
-**English** | [Русский](README.ru.md)
+**English** · [Русский](README.ru.md)
 
-**You ask in Russian, but the docs are in English. Which embedding model finds the answer?**
+**Which embeddings find English documentation when you ask in Russian or Slovak?**
 
-Most benchmarks don't really tell you: their questions and texts are usually in
-the same language. So I built my own: 173 questions about Linux and software in
-Russian, English and Slovak, searched against 62 thousand chunks of real
-documentation. All the models are small enough to run at home. I used an RTX 3060.
+On 162 rewritten Russian questions, **EmbeddingGemma-300M** had the highest nDCG@10 (0.430). For Slovak, **BGE-M3** and **EmbeddingGemma-300M** were close on technical docs (0.429 vs 0.422), but far apart on Belebele (0.9276 vs 0.8115).
 
-## What I found
+[Benchmark your own model](#benchmark-your-own-model) · [Browse the data](https://huggingface.co/datasets/quatrell/language-embedding-benchmark) · [Contribute a result](#contribute-a-result)
 
-- **For Russian, use EmbeddingGemma-300M.** It stays first even when the questions
-  are rewritten the way a real person would ask them.
-- **For Slovak, go with BGE-M3.** On Belebele it scores 0.93 against 0.81 for
-  EmbeddingGemma-300M. On technical docs they are almost even.
-- **If your docs include Russian texts too, skip E5 and Harrier.** They pull up
-  Russian chunks even when the answer is in the English ones.
-- **Questions without hints are harder.** In the first version, words from the
-  answers leaked into the questions. I removed them, and every model scored lower.
+## What happens when the question gives away the answer?
 
-| Model | Russian, natural questions | Russian | English | Slovak | Russian, mixed docs |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| EmbeddingGemma-300M | **0.430** | **0.486** | **0.539** | 0.422 | **0.466** |
-| EmbeddingGemma 2 | 0.384 | 0.450 | 0.532 | 0.404 | 0.390 |
-| BGE-M3 | 0.341 | 0.391 | 0.485 | **0.429** | 0.384 |
-| Qwen3-Embedding-0.6B | 0.337 | 0.435 | 0.519 | 0.352 | 0.417 |
-| Granite-311M-r2 | 0.332 | 0.428 | 0.496 | 0.403 | 0.422 |
-| Harrier-270M | 0.311 | 0.361 | 0.467 | 0.356 | 0.234 |
-| multilingual-E5-base | 0.287 | 0.363 | 0.442 | 0.322 | 0.207 |
-| BM25 (keyword search) | 0.157 | 0.247 | 0.453 | 0.266 | 0.140 |
+In a [manual review](annotation/naturalness/review-20261206.md), I noticed that some generated questions already named the setting or shortcut the user was trying to find. I had an LLM simplify the wording and remove clues. Of 173 questions, 162 passed the answerability check after rewriting.
 
-This is nDCG@10: how high the right chunks land in the top ten. 1 is perfect, 0
-means nothing was found. "Natural questions" are 162 rewritten ones; the other
-columns use the original 173. "Mixed docs" adds Russian texts to the English ones.
+[![All nine systems scored lower on the same 162 Russian questions after rewriting. EmbeddingGemma-300M went from 0.489 to 0.430 and BM25 from 0.250 to 0.157.](results/2026-12-06-naturalness/naturalness-ru-en.svg)](results/2026-12-06-naturalness/summary.md)
 
-Neighbouring rows are often within the margin of error. Intervals and all other
-numbers: [technical docs](results/2026-12-05-tech/summary.md),
-[natural questions](results/2026-12-06-naturalness/summary.md),
-[RuBQ and Belebele](results/2026-12-04-public-tracks/summary.md).
+Both versions use the same relevance judgments. For EmbeddingGemma-300M the paired change was **−0.059** (95% bootstrap CI −0.097 to −0.023). The rewrite changed phrasing as well as clues, so this measures their combined effect. [All paired scores and intervals](results/2026-12-06-naturalness/summary.md)
 
-## Try your own model
+## What happens when you add Russian docs?
 
-One command downloads the data and runs the benchmark: technical docs and Belebele.
+The **original 173 questions** cover Linux and software. The English index contains 62,573 chunks from sources including ArchWiki, Docker and Python. The mixed index adds 8,460 Russian chunks. For the same Russian queries, multilingual-E5-base went from **0.363 to 0.207** and Harrier-270M from **0.361 to 0.234**. Granite-311M-r2 barely moved (0.428 to 0.422).
+
+| System | RU → EN | RU → EN + RU | SK → EN | EN → EN |
+| --- | ---: | ---: | ---: | ---: |
+| EmbeddingGemma-300M | **0.486** | **0.466** | 0.422 | **0.539** |
+| EmbeddingGemma 2 (Q8_0) | 0.453 | 0.389 | 0.402 | 0.535 |
+| EmbeddingGemma 2 (BF16) | 0.450 | 0.390 | 0.404 | 0.532 |
+| Qwen3-Embedding-0.6B | 0.435 | 0.417 | 0.352 | 0.519 |
+| Granite-311M-r2 | 0.428 | 0.422 | 0.403 | 0.496 |
+| BGE-M3 (dense) | 0.391 | 0.384 | **0.429** | 0.485 |
+| multilingual-E5-base | 0.363 | 0.207 | 0.322 | 0.442 |
+| Harrier-270M | 0.361 | 0.234 | 0.356 | 0.467 |
+| SQLite FTS5 BM25 | 0.247 | 0.140 | 0.266 | 0.453 |
+
+**nDCG@10** rewards ranking relevant chunks near the top of the first ten results. Higher is better. Bold marks the highest observed mean. Small gaps often don't survive paired tests. The graph uses a matched subset, so its original scores differ from this table.
+
+[Technical results](results/2026-12-05-tech/summary.md) · [Belebele and RuBQ](results/2026-12-04-public-tracks/summary.md) · [Slovak diacritics and Czech comparisons](results/2026-11-19-belebele-sk-diag/summary.md)
+
+## Benchmark your own model
+
+Use Python 3.10+ on a Unix-like system. The first run needs internet access for the datasets and any uncached model. No judge API key is needed.
 
 ```sh
 git clone https://github.com/quatr3ll/language-embedding-benchmark.git
 cd language-embedding-benchmark
-python3 -m venv .venv
-.venv/bin/pip install torch sentence-transformers
-
-.venv/bin/python bench.py --model BAAI/bge-m3 --preset bge
+python3 -m venv venv
+venv/bin/python -m pip install numpy torch sentence-transformers
+venv/bin/python bench.py --model BAAI/bge-m3 --preset bge --name bge-m3-local
 ```
 
-At the end it tells you where to find the report: the scores, a comparison with my
-models, and how much you lose by not asking in English. On an RTX 3060, a model the
-size of EmbeddingGemma-300M takes about 12 minutes. It works without a GPU too, but slowly.
+This runs the original and rewritten technical tracks on both indexes, plus Belebele. Open **`data/bench/runs/bge-m3-local/report.md`** for scores, comparisons and differences from English queries. Use a fresh `--name` on each run.
 
-- **RuBQ too:** add `--full`. That's Russian questions over Russian Wikipedia, about
-  23 minutes in total.
-- **Another model:** pass a Hugging Face name or a local folder to `--model`.
-- **Prefixes:** many models expect one before the text. Use `--preset` for the
-  known models, or set `--query-prefix` and `--doc-prefix` yourself.
-- **GGUF:** replace `--model` with `--gguf model.gguf --llama-server /path/to/llama-server`.
+- **Your encoder.** Replace `BAAI/bge-m3` with a Hugging Face ID or local SentenceTransformer directory. Match the preset to the model (`bge`, `e5`, `gemma`, `gemma2`, `granite`, `harrier`, `qwen-embedding`). Otherwise use `--preset none` and supply any required `--query-prefix` and `--doc-prefix`, including trailing spaces. See [exact prefixes](eval/eval_model.py).
+- **Resources.** CPU works with `--device cpu`. Lower `--batch` if memory is tight. The author's RTX 3060 run took about 12 minutes for an EmbeddingGemma-300M-sized model, about 23 minutes with `--full` to add RuBQ (Russian Wikipedia). Other setups will vary.
+- **GGUF.** Use `--gguf /path/to/model.gguf --llama-server /path/to/llama-server` in place of `--model`, with the matching preset. This requires a local llama.cpp server binary and NumPy.
+- **Offline.** `--offline` applies to model loading. Prepare the datasets first. For encoder options run `venv/bin/python eval/eval_model.py --help`. The wrapper chooses the datasets, splits and output directory.
 
-A new model may find chunks I haven't graded yet. Until they are graded they count
-as misses, so its real score on the technical docs may be higher. If there are many,
-the report says "provisional" instead of showing a rank.
+<details>
+<summary>Try the scorer offline or run a smaller example</summary>
 
-## How it was made
-
-**Docs.** 21 sources with suitable licenses: ArchWiki, Ubuntu and GNOME help,
-Docker, Python and others. That's 62,573 English chunks and 8,460 Russian ones.
-
-**Questions.** GPT-6.2 Sol wrote the drafts, Kimi K3.1 Pro checked them, and I
-looked through some. Of 194, 173 stayed. Then I noticed that real people don't ask
-like that: the questions were too clever and hinted at the answer. DeepSeek V4.1
-Flash rewrote them, and 162 passed the check.
-
-**Grades.** A judge model reads a question and a chunk and gives it 0, 1 or 2,
-where 2 means "the answer is here". Kimi K3.1 Pro graded the first 9,610 pairs.
-I picked it by mistake: K3 would have been enough, and was about nine times cheaper
-when I switched. Before that, I had K3 blindly regrade 540 pairs. On "is the answer
-here or not", the two judges agreed 91.5% of the time (κ = 0.795), so K3 did the
-remaining 11,777. That's 21,387 grades in total, covering everything in every
-model's top ten.
-
-**Public datasets.** For comparison there are also RuBQ (Russian questions,
-Russian Wikipedia) and Belebele (the same questions in several languages, English
-texts).
-
-## What to take with a grain of salt
-
-- Most questions and grades come from LLMs. I only checked samples.
-- The Slovak questions are machine-translated, and no native speaker has reviewed them.
-- There are only 173 questions. Small gaps between models may be chance.
-- Only top-ten results were graded. A good chunk that no model found went unnoticed.
-- These are not official MTEB results.
-
-## What's where
-
-| Folder | Contents |
-| --- | --- |
-| `bench.py` | the benchmark in one command |
-| `eval/` | running models and scoring, [more on the runs](eval/DENSE.md), [settings](eval/CONFIG.md) |
-| `dataset/` | importing [RuBQ](dataset/RETRIEVAL.md) and [Belebele](dataset/BELEBELE.md), [preparing custom questions](dataset/README.md) |
-| `annotation/` | how the questions were written and graded |
-| `corpus/`, `embed/` | splitting the docs and computing vectors |
-| `results/` | detailed reports |
-
-The tests need no GPU or network, only `numpy`:
+From the repo root, check scoring on local test fixtures with just Python. This does not evaluate an encoder.
 
 ```sh
-for t in dataset/test_*.py eval/test_*.py; do .venv/bin/python -I -B "$t" || break; done
+python3 -I -B eval/test_score_qrels.py
 ```
 
-## Join in
+For a small **real retrieval run** without model weights, use Python with SQLite FTS5. On a fresh checkout this downloads Belebele, then searches 488 English passages for 900 Slovak questions.
 
-**Tested a model? Send it over.** I'll take any embedding model into the benchmark:
-open a pull request with the file that `bench.py` puts in `results/models/`. I'll
-have the ungraded chunks judged and add the model to the table.
+```sh
+python3 -I -B dataset/import_belebele.py --raw data/bench/belebele-raw --out data/bench/belebele
+python3 -I -B eval/bm25_qrels.py --dataset data/bench/belebele/eng_Latn-slk_Latn --split test --index data/bench/belebele.sqlite --out data/bench/bm25-sk
+```
 
-**Speak another language?** I'd love a native speaker's help translating the
-questions and adding a new language. Slovak needs help too: it's still machine
-translated. Open an issue or go straight to a pull request.
+Skip the import if `bench.py` already prepared Belebele. The output directory must be new. Compare `data/bench/bm25-sk/summary.json` with the [published BM25 baseline](results/2026-12-04-public-tracks/summary.md) (0.2291 nDCG@10).
 
-## License
+To try an encoder on just this language pair, install the model dependencies above and reuse the same folder. This downloads the model if needed and writes `data/bench/bge-sk/report.md`. Use the full wrapper above for a submission JSON.
 
-Code is [MIT](LICENSE); my questions and grades are [CC BY 4.0](LICENSE-DATA). The
-documentation, RuBQ and Belebele have their own licenses.
+```sh
+venv/bin/python eval/eval_model.py --model BAAI/bge-m3 --preset bge --dataset data/bench/belebele/eng_Latn-slk_Latn --out data/bench/bge-sk
+```
+
+</details>
+
+## Contribute a result
+
+1. Run `bench.py` with the default 512-token limit. Check the model ID, prefixes and **Judged@10** in your report.
+2. Open a [pull request](https://github.com/quatr3ll/language-embedding-benchmark/pulls) with just **`results/models/<name>.json`**. Include your command, model revision or GGUF quantization, device and precision in the description. Omit private paths, credentials and weights.
+3. **Provisional results are welcome.** On a technical split with less than 95% of returned top-ten chunks graded, the report shows a score but withholds the rank. Unjudged chunks earn zero credit. The JSON lists them in `unjudged_top10` for follow-up grading. Keep the published table unchanged in your PR.
+
+**Speak Slovak?** Pick a question from the [dataset](https://huggingface.co/datasets/quatrell/language-embedding-benchmark) (`questions` → `original`, filter `split=sk`). [Open an issue](https://github.com/quatr3ll/language-embedding-benchmark/issues/new) with its `original_id`, a more natural phrasing and what changed. Suggestions for other languages are welcome.
+
+## How to interpret the scores
+
+- This measures retrieval, not generated answers. Dense search uses normalized vectors and exact dot products. BM25 uses SQLite FTS5 without translation. [Scoring protocol](eval/QRELS.md)
+- LLMs drafted and graded the technical questions with human spot checks. English and Slovak are machine translations. Slovak still needs native review. The rewrites are synthetic, not user logs.
+- The original pool has 21,387 judgments. Grade 2 answers the question, grade 1 is on topic and earns a third as much nDCG credit, and grade 0 earns none. The paired study added 4,859 judgments. Coverage of published top tens does not imply full corpus coverage.
+- Belebele and RuBQ are separate checks with different corpora and labels. These are independent runs outside the official MTEB leaderboard.
+
+[Code (MIT)](LICENSE) · [Original questions, translations, judgments and reports (CC BY 4.0)](LICENSE-DATA) · [Documentation licenses by source](dataset/hf/SOURCES.md). RuBQ and Belebele retain their upstream terms.

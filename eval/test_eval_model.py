@@ -335,6 +335,22 @@ class EvalModelTests(unittest.TestCase):
         self.assertIn('| belebele/eng_Latn-rus_Cyrl | 0.3000 | 9/10 |', full)
         self.assertNotIn('rovisional', full)
 
+    def test_rubq_retrieval_reference_key_and_report(self):
+        self.assertEqual(em._reference_key('rubq', 'rubq-retrieval', 'test'), 'rubq/test')
+        self.assertEqual(em._reference_key('rubq', 'rubq', 'test'), 'rubq/test')
+        self.assertIsNone(em._reference_key('rubq', 'rubq-retrieval', 'dev'))
+        self.assertIsNone(em._reference_key('rubq', 'other', 'test'))
+        md = em.render_markdown('m', {
+            'encoder': {'backend': 'b', 'model': 'm', 'max_length': 512}, 'query_prefix': '',
+            'document_prefix': '', 'wall_seconds': 1.0, 'language_penalties': [],
+            'runs': [{
+                'dataset': 'rubq', 'source': 'rubq-retrieval', 'split': 'test', 'queries': 1,
+                'metrics': {'nDCG@10': 0.7000, 'MRR@10': 0.7000, 'Recall@10': 0.8000, 'JudgedFractionOfReturned@10': 0.1},
+            }],
+        })
+        self.assertIn('| rubq/test | 0.7000 | 2/10 | BGE-M3 (0.7132) |', md)
+        self.assertNotIn('rovisional', md)
+
 
 if __name__ == '__main__':
     unittest.main()
