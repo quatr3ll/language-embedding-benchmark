@@ -45,11 +45,13 @@ configs:
 
 # Language Embedding Benchmark
 
-**You ask in Russian, but the docs are in English. Which embedding model finds the answer?**
+Can a Russian or Slovak query find the right passage in English software docs? Test retrieval on **173 technical questions** over **62,573 English chunks**, then add **8,460 Russian chunks** to see how a mixed index changes the results.
 
-This is the data behind [language-embedding-benchmark](https://github.com/quatr3ll/language-embedding-benchmark):
-questions about Linux and software, the documentation to search, and grades showing which
-chunks answer what. Results for the models I tested are in the GitHub README.
+Explore `questions` → `original` for Russian, English, Slovak and Slovak without diacritics. The `natural` split contains **162 Russian rewrites** designed to reduce answer clues. Match them to the original Russian rows by `original_id`. For a paired comparison, use the same expanded judgments from the natural split for both versions. Choose `grades` for the English index or `grades-mixed` for the bilingual index.
+
+Questions and judgments are mostly LLM-generated, with human spot checks. Slovak translations need native review. Use this dataset for evaluation. Original questions, translations and judgments are CC BY 4.0. Documentation keeps its [source-specific licenses](https://huggingface.co/datasets/quatrell/language-embedding-benchmark/blob/main/SOURCES.md).
+
+[Run your own model](https://github.com/quatr3ll/language-embedding-benchmark) · [See the paired results](https://github.com/quatr3ll/language-embedding-benchmark/blob/main/results/2026-12-06-naturalness/summary.md) · [Suggest a translation fix](https://github.com/quatr3ll/language-embedding-benchmark/issues/new)
 
 ## Run it
 
