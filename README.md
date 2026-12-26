@@ -36,6 +36,8 @@ The **original 173 questions** cover Linux and software. The English index conta
 
 [Technical results](results/2026-12-05-tech/summary.md) · [Belebele and RuBQ](results/2026-12-04-public-tracks/summary.md) · [Slovak diacritics and Czech comparisons](results/2026-11-19-belebele-sk-diag/summary.md)
 
+The rewritten RU → EN scores for all nine systems are in the [paired study](results/2026-12-06-naturalness/summary.md), including EmbeddingGemma 2 BF16 (0.384) and Q8_0 (0.381).
+
 ## Benchmark your own model
 
 Use Python 3.10+ on a Unix-like system. The first run needs internet access for the datasets and any uncached model. No judge API key is needed.
@@ -53,7 +55,19 @@ This runs the original and rewritten technical tracks on both indexes, plus Bele
 - **Your encoder.** Replace `BAAI/bge-m3` with a Hugging Face ID or local SentenceTransformer directory. Match the preset to the model (`bge`, `e5`, `gemma`, `gemma2`, `granite`, `harrier`, `qwen-embedding`). Otherwise use `--preset none` and supply any required `--query-prefix` and `--doc-prefix`, including trailing spaces. See [exact prefixes](eval/eval_model.py).
 - **Resources.** CPU works with `--device cpu`. Lower `--batch` if memory is tight. The author's RTX 3060 run took about 12 minutes for an EmbeddingGemma-300M-sized model, about 23 minutes with `--full` to add RuBQ (Russian Wikipedia). Other setups will vary.
 - **GGUF.** Use `--gguf /path/to/model.gguf --llama-server /path/to/llama-server` in place of `--model`, with the matching preset. This requires a local llama.cpp server binary and NumPy.
-- **Offline.** `--offline` applies to model loading. Prepare the datasets first. For encoder options run `venv/bin/python eval/eval_model.py --help`. The wrapper chooses the datasets, splits and output directory.
+- **Options.** For encoder options run `venv/bin/python eval/eval_model.py --help`. The wrapper chooses the datasets, splits and output directory.
+
+### Prepare once and run offline
+
+The first command downloads the datasets. The second checks the local files and available checksums. Both use only the Python standard library. The last command requires the model to be cached or supplied as a local directory.
+
+```sh
+python3 bench.py --prepare-only
+python3 bench.py --prepare-only --offline
+venv/bin/python bench.py --offline --model BAAI/bge-m3 --preset bge --name bge-m3-offline
+```
+
+Add `--full` to all three commands for RuBQ. Use the same `--data PATH` throughout if you move the cache. With `--offline`, missing data stops the run before model loading. If a cache is damaged, prepare a fresh directory to keep earlier runs intact.
 
 <details>
 <summary>Try the scorer offline or run a smaller example</summary>
@@ -95,5 +109,25 @@ venv/bin/python eval/eval_model.py --model BAAI/bge-m3 --preset bge --dataset da
 - LLMs drafted and graded the technical questions with human spot checks. English and Slovak are machine translations. Slovak still needs native review. The rewrites are synthetic, not user logs.
 - The original pool has 21,387 judgments. Grade 2 answers the question, grade 1 is on topic and earns a third as much nDCG credit, and grade 0 earns none. The paired study added 4,859 judgments. Coverage of published top tens does not imply full corpus coverage.
 - Belebele and RuBQ are separate checks with different corpora and labels. These are independent runs outside the official MTEB leaderboard.
+
+<details>
+<summary>How the technical questions were graded</summary>
+
+GPT-6.2 Sol drafted 194 questions. After review by Kimi K3.1 Pro and human spot checks, 173 remained. DeepSeek V4.1 Flash rewrote them and Kimi K3 checked that 162 still had an answer. The corpus covers 21 sources, including Ubuntu and GNOME documentation.
+
+Kimi K3.1 Pro graded the first 9,610 pairs. Before switching to Kimi K3, I had it independently grade 540 of those pairs. The judges agreed on whether a passage answered the question in 91.5% of cases (κ = 0.795). Kimi K3 graded the remaining 11,777 pairs.
+
+</details>
+
+## Repository guide
+
+- `bench.py` runs the benchmark. See [dense retrieval](eval/DENSE.md) and [configuration](eval/CONFIG.md) in `eval/`.
+- `dataset/` contains [RuBQ](dataset/RETRIEVAL.md) and [Belebele](dataset/BELEBELE.md) importers and [question generation](dataset/README.md). See `annotation/` for grading, `corpus/` and `embed/` for preprocessing and encoding, and `results/` for reports.
+
+Run the offline tests with NumPy installed. No GPU is required.
+
+```sh
+for t in dataset/test_*.py eval/test_*.py; do venv/bin/python -I -B "$t" || break; done
+```
 
 [Code (MIT)](LICENSE) · [Original questions, translations, judgments and reports (CC BY 4.0)](LICENSE-DATA) · [Documentation licenses by source](dataset/hf/SOURCES.md). RuBQ and Belebele retain their upstream terms.

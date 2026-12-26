@@ -619,8 +619,8 @@ def evaluate_datasets(datasets, out, encode_fn, encoder_info, *, splits=None, qu
     return summary, md
 
 
-def main(argv=None):
-    p = argparse.ArgumentParser(description=__doc__)
+def parse_args(argv=None):
+    p = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     src = p.add_mutually_exclusive_group(required=True)
     src.add_argument('--model', help='Hugging Face model ID or local SentenceTransformer directory')
     src.add_argument('--gguf', type=Path, help='Path to a GGUF embedding model file (requires --llama-server)')
@@ -660,6 +660,12 @@ def main(argv=None):
         p.error('--top-k must be >= 10')
     if a.out.exists() or a.out.is_symlink():
         p.error(f'Output directory must be new: {a.out}')
+    a.batch = batch
+    a.llama_server = llama_server
+    return a
+
+
+def run(a):
     try:
         expanded = discover_datasets(a.dataset)
         seen_names = set()
@@ -668,7 +674,7 @@ def main(argv=None):
                 raise ValueError(f'Duplicate dataset directory name: {ds_path.name}')
             seen_names.add(ds_path.name)
     except ValueError as exc:
-        p.error(str(exc))
+        raise SystemExit(str(exc)) from exc
 
     preset = PRESETS[a.preset]
     q_prefix = preset['query'] if a.query_prefix is None else a.query_prefix
@@ -681,12 +687,12 @@ def main(argv=None):
         a.out.mkdir(parents=True, exist_ok=False)
         log_path = a.out / 'llama-server.log'
         encode_fn, info, cleanup = make_gguf_encoder(
-            a.gguf, llama_server, log_path, batch=batch, max_length=a.max_length,
+            a.gguf, a.llama_server, log_path, batch=a.batch, max_length=a.max_length,
             gpu_layers=a.gpu_layers, threads=a.threads,
         )
     else:
         encode_fn, info, cleanup = make_st_encoder(
-            a.model, device=a.device, dtype=a.dtype, batch=batch, max_length=a.max_length,
+            a.model, device=a.device, dtype=a.dtype, batch=a.batch, max_length=a.max_length,
             padding_side=pad_side, offline=a.offline, trust_remote_code=a.trust_remote_code,
         )
 
@@ -701,6 +707,10 @@ def main(argv=None):
         cleanup()
     print(md)
     return 0
+
+
+def main(argv=None):
+    return run(parse_args(argv))
 
 
 if __name__ == '__main__':
