@@ -19,7 +19,7 @@
 - **Вопросы без подсказок сложнее.** В первой версии в них просачивались слова
   из ответа. Я их убрал, и результаты упали у всех моделей.
 
-[![На одних и тех же 162 русских вопросах после переписывания оценки упали у всех девяти систем: EmbeddingGemma-300M с 0.489 до 0.430, BM25 с 0.250 до 0.157.](results/2026-12-06-naturalness/naturalness-ru-en.svg)](results/2026-12-06-naturalness/summary.md)
+[![На одних и тех же 162 русских вопросах после переписывания оценки упали у всех девяти систем: EmbeddingGemma-300M с 0.489 до 0.430, BM25 с 0.250 до 0.157.](results/2026-12-06-naturalness/naturalness-ru-en-ru.svg)](results/2026-12-06-naturalness/summary.md)
 
 [Датасет на Hugging Face](https://huggingface.co/datasets/quatrell/language-embedding-benchmark) · [Парные оценки и интервалы](results/2026-12-06-naturalness/summary.md)
 
